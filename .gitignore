@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Vector/index outputs (big)
+vector_store/
+index/
+models/
+
+# Large data
+data/raw/
+data/cleaned/
+data/docs/
+
+# Binaries
+*.exe
+
+# VS Code settings (optional)
+.vscode/
