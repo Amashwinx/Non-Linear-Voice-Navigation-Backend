@@ -1,0 +1,970 @@
+﻿text,intent
+ඊළඟට යන්න,NEXT
+ඊළඟට යමු,NEXT
+ඊළඟට ගෙන යන්න,NEXT
+ඊළඟට මාරු වෙන්න,NEXT
+ඊළඟට විවෘත කරන්න,NEXT
+ඊළඟට ලගා වෙන්න,NEXT
+ඊළඟට දැන් යන්න,NEXT
+ඊලඟට යන්න,NEXT
+ඊලඟට යමු,NEXT
+ඊලඟට ගෙන යන්න,NEXT
+ඊලඟට මාරු වෙන්න,NEXT
+ඊලඟට විවෘත කරන්න,NEXT
+ඊලඟට ලගා වෙන්න,NEXT
+ඊලඟට දැන් යන්න,NEXT
+ඉදිරියට යන්න,NEXT
+ඉදිරියට යමු,NEXT
+ඉදිරියට ගෙන යන්න,NEXT
+ඉදිරියට මාරු වෙන්න,NEXT
+ඉදිරියට විවෘත කරන්න,NEXT
+ඉදිරියට ලගා වෙන්න,NEXT
+ඉදිරියට දැන් යන්න,NEXT
+ඉස්සරහට යන්න,NEXT
+ඉස්සරහට යමු,NEXT
+ඉස්සරහට ගෙන යන්න,NEXT
+ඉස්සරහට මාරු වෙන්න,NEXT
+ඉස්සරහට විවෘත කරන්න,NEXT
+ඉස්සරහට ලගා වෙන්න,NEXT
+ඉස්සරහට දැන් යන්න,NEXT
+ඊළඟ කොටසට යන්න,NEXT
+ඊළඟ කොටසට යමු,NEXT
+ඊළඟ කොටසට ගෙන යන්න,NEXT
+ඊළඟ කොටසට මාරු වෙන්න,NEXT
+ඊළඟ කොටසට විවෘත කරන්න,NEXT
+ඊළඟ කොටසට ලගා වෙන්න,NEXT
+ඊළඟ කොටසට දැන් යන්න,NEXT
+ඊලඟ පිටුවට යන්න,NEXT
+ඊලඟ පිටුවට යමු,NEXT
+ඊලඟ පිටුවට ගෙන යන්න,NEXT
+ඊලඟ පිටුවට මාරු වෙන්න,NEXT
+ඊලඟ පිටුවට විවෘත කරන්න,NEXT
+ඊලඟ පිටුවට ලගා වෙන්න,NEXT
+ඊලඟ පිටුවට දැන් යන්න,NEXT
+ඉදිරියෙන් යන්න,NEXT
+ඉදිරියෙන් යමු,NEXT
+ඉදිරියෙන් ගෙන යන්න,NEXT
+ඉදිරියෙන් මාරු වෙන්න,NEXT
+ඉදිරියෙන් විවෘත කරන්න,NEXT
+ඉදිරියෙන් ලගා වෙන්න,NEXT
+ඉදිරියෙන් දැන් යන්න,NEXT
+පෙරට යන්න,PREV
+පෙරට යමු,PREV
+පෙරට ගෙන යන්න,PREV
+පෙරට මාරු වෙන්න,PREV
+පෙරට විවෘත කරන්න,PREV
+පෙරට ලගා වෙන්න,PREV
+පෙරට දැන් යන්න,PREV
+පස්සට යන්න,PREV
+පස්සට යමු,PREV
+පස්සට ගෙන යන්න,PREV
+පස්සට මාරු වෙන්න,PREV
+පස්සට විවෘත කරන්න,PREV
+පස්සට ලගා වෙන්න,PREV
+පස්සට දැන් යන්න,PREV
+ආපහු යන්න,PREV
+ආපහු යමු,PREV
+ආපහු ගෙන යන්න,PREV
+ආපහු මාරු වෙන්න,PREV
+ආපහු විවෘත කරන්න,PREV
+ආපහු ලගා වෙන්න,PREV
+ආපහු දැන් යන්න,PREV
+කලින් එකට යන්න,PREV
+කලින් එකට යමු,PREV
+කලින් එකට ගෙන යන්න,PREV
+කලින් එකට මාරු වෙන්න,PREV
+කලින් එකට විවෘත කරන්න,PREV
+කලින් එකට ලගා වෙන්න,PREV
+කලින් එකට දැන් යන්න,PREV
+පෙර කොටසට යන්න,PREV
+පෙර කොටසට යමු,PREV
+පෙර කොටසට ගෙන යන්න,PREV
+පෙර කොටසට මාරු වෙන්න,PREV
+පෙර කොටසට විවෘත කරන්න,PREV
+පෙර කොටසට ලගා වෙන්න,PREV
+පෙර කොටසට දැන් යන්න,PREV
+කලින් කොටසට යන්න,PREV
+කලින් කොටසට යමු,PREV
+කලින් කොටසට ගෙන යන්න,PREV
+කලින් කොටසට මාරු වෙන්න,PREV
+කලින් කොටසට විවෘත කරන්න,PREV
+කලින් කොටසට ලගා වෙන්න,PREV
+කලින් කොටසට දැන් යන්න,PREV
+පෙර පිටුවට යන්න,PREV
+පෙර පිටුවට යමු,PREV
+පෙර පිටුවට ගෙන යන්න,PREV
+පෙර පිටුවට මාරු වෙන්න,PREV
+පෙර පිටුවට විවෘත කරන්න,PREV
+පෙර පිටුවට ලගා වෙන්න,PREV
+පෙර පිටුවට දැන් යන්න,PREV
+ආපහු කියවන්න,REPEAT
+ආපහු කියවලා දෙන්න,REPEAT
+ආපහු හඬින් කියවන්න,REPEAT
+ආපහු කියවන්න පුළුවන්ද,REPEAT
+ආපහු කියවලා කියන්න,REPEAT
+නැවත කියවන්න,REPEAT
+නැවත කියවලා දෙන්න,REPEAT
+නැවත හඬින් කියවන්න,REPEAT
+නැවත කියවන්න පුළුවන්ද,REPEAT
+නැවත කියවලා කියන්න,REPEAT
+ආයෙත් කියවන්න,REPEAT
+ආයෙත් කියවලා දෙන්න,REPEAT
+ආයෙත් හඬින් කියවන්න,REPEAT
+ආයෙත් කියවන්න පුළුවන්ද,REPEAT
+ආයෙත් කියවලා කියන්න,REPEAT
+තවත් වතාවක් කියවන්න,REPEAT
+තවත් වතාවක් කියවලා දෙන්න,REPEAT
+තවත් වතාවක් හඬින් කියවන්න,REPEAT
+තවත් වතාවක් කියවන්න පුළුවන්ද,REPEAT
+තවත් වතාවක් කියවලා කියන්න,REPEAT
+එකම කොටස නැවත කියවන්න,REPEAT
+එකම කොටස නැවත කියවලා දෙන්න,REPEAT
+එකම කොටස නැවත හඬින් කියවන්න,REPEAT
+එකම කොටස නැවත කියවන්න පුළුවන්ද,REPEAT
+එකම කොටස නැවත කියවලා කියන්න,REPEAT
+මේ කොටස කෙටි සාරාංශ කරන්න,SUMMARIZE_SHORT
+මේ කොටස පොඩි සාරාංශ කරන්න,SUMMARIZE_SHORT
+මේ කොටස කෙටියෙන් සාරාංශ කරන්න,SUMMARIZE_SHORT
+මේ කොටස ඉක්මනට සාරාංශ කරන්න,SUMMARIZE_SHORT
+මේ කොටස අඩු වචන වලින් සාරාංශ කරන්න,SUMMARIZE_SHORT
+මෙම කොටස කෙටි සාරාංශ කරන්න,SUMMARIZE_SHORT
+මෙම කොටස පොඩි සාරාංශ කරන්න,SUMMARIZE_SHORT
+මෙම කොටස කෙටියෙන් සාරාංශ කරන්න,SUMMARIZE_SHORT
+මෙම කොටස ඉක්මනට සාරාංශ කරන්න,SUMMARIZE_SHORT
+මෙම කොටස අඩු වචන වලින් සාරාංශ කරන්න,SUMMARIZE_SHORT
+දැනට තියෙන කොටස කෙටි සාරාංශ කරන්න,SUMMARIZE_SHORT
+දැනට තියෙන කොටස පොඩි සාරාංශ කරන්න,SUMMARIZE_SHORT
+දැනට තියෙන කොටස කෙටියෙන් සාරාංශ කරන්න,SUMMARIZE_SHORT
+දැනට තියෙන කොටස ඉක්මනට සාරාංශ කරන්න,SUMMARIZE_SHORT
+දැනට තියෙන කොටස අඩු වචන වලින් සාරාංශ කරන්න,SUMMARIZE_SHORT
+මේ කොටස මධ්‍යම සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+මේ කොටස සාමාන්‍ය සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+මේ කොටස ටිකක් විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+මේ කොටස මැද දිග සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+මේ කොටස මධ්‍යම දිගට සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+මෙම කොටස මධ්‍යම සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+මෙම කොටස සාමාන්‍ය සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+මෙම කොටස ටිකක් විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+මෙම කොටස මැද දිග සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+මෙම කොටස මධ්‍යම දිගට සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+දැනට තියෙන කොටස මධ්‍යම සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+දැනට තියෙන කොටස සාමාන්‍ය සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+දැනට තියෙන කොටස ටිකක් විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+දැනට තියෙන කොටස මැද දිග සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+දැනට තියෙන කොටස මධ්‍යම දිගට සාරාංශ කරන්න,SUMMARIZE_MEDIUM
+මේ කොටස විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_LONG
+මේ කොටස දිගට සාරාංශ කරන්න,SUMMARIZE_LONG
+මේ කොටස පැහැදිලිව සාරාංශ කරන්න,SUMMARIZE_LONG
+මේ කොටස ගැඹුරට සාරාංශ කරන්න,SUMMARIZE_LONG
+මේ කොටස වැඩි විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_LONG
+මෙම කොටස විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_LONG
+මෙම කොටස දිගට සාරාංශ කරන්න,SUMMARIZE_LONG
+මෙම කොටස පැහැදිලිව සාරාංශ කරන්න,SUMMARIZE_LONG
+මෙම කොටස ගැඹුරට සාරාංශ කරන්න,SUMMARIZE_LONG
+මෙම කොටස වැඩි විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_LONG
+දැනට තියෙන කොටස විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_LONG
+දැනට තියෙන කොටස දිගට සාරාංශ කරන්න,SUMMARIZE_LONG
+දැනට තියෙන කොටස පැහැදිලිව සාරාංශ කරන්න,SUMMARIZE_LONG
+දැනට තියෙන කොටස ගැඹුරට සාරාංශ කරන්න,SUMMARIZE_LONG
+දැනට තියෙන කොටස වැඩි විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_LONG
+මුළු ලේඛනය කෙටි සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු ලේඛනය පොඩි සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු ලේඛනය කෙටියෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු ලේඛනය ඉක්මනට සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු ලේඛනය අඩු වචන වලින් සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටි සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+සම්පූර්ණ ලේඛනය පොඩි සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටියෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+සම්පූර්ණ ලේඛනය ඉක්මනට සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+සම්පූර්ණ ලේඛනය අඩු වචන වලින් සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මෙම ලේඛනයම කෙටි සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මෙම ලේඛනයම පොඩි සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මෙම ලේඛනයම කෙටියෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මෙම ලේඛනයම ඉක්මනට සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මෙම ලේඛනයම අඩු වචන වලින් සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු ලියවිල්ල කෙටි සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු ලියවිල්ල පොඩි සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු ලියවිල්ල කෙටියෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු ලියවිල්ල ඉක්මනට සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු ලියවිල්ල අඩු වචන වලින් සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු දත්තය කෙටි සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු දත්තය පොඩි සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු දත්තය කෙටියෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු දත්තය ඉක්මනට සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු දත්තය අඩු වචන වලින් සාරාංශ කරන්න,SUMMARIZE_DOC_SHORT
+මුළු ලේඛනය මධ්‍යම සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු ලේඛනය සාමාන්‍ය සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු ලේඛනය ටිකක් විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු ලේඛනය මැද දිග සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු ලේඛනය මධ්‍යම දිගට සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය සාමාන්‍ය සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය ටිකක් විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මැද දිග සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම දිගට සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මෙම ලේඛනයම මධ්‍යම සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මෙම ලේඛනයම සාමාන්‍ය සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මෙම ලේඛනයම ටිකක් විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මෙම ලේඛනයම මැද දිග සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මෙම ලේඛනයම මධ්‍යම දිගට සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු ලියවිල්ල මධ්‍යම සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු ලියවිල්ල සාමාන්‍ය සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු ලියවිල්ල ටිකක් විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු ලියවිල්ල මැද දිග සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු ලියවිල්ල මධ්‍යම දිගට සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු දත්තය මධ්‍යම සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු දත්තය සාමාන්‍ය සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු දත්තය ටිකක් විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු දත්තය මැද දිග සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු දත්තය මධ්‍යම දිගට සාරාංශ කරන්න,SUMMARIZE_DOC_MEDIUM
+මුළු ලේඛනය විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු ලේඛනය දිගට සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු ලේඛනය පැහැදිලිව සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු ලේඛනය ගැඹුරට සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු ලේඛනය වැඩි විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+සම්පූර්ණ ලේඛනය විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+සම්පූර්ණ ලේඛනය දිගට සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+සම්පූර්ණ ලේඛනය පැහැදිලිව සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+සම්පූර්ණ ලේඛනය ගැඹුරට සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+සම්පූර්ණ ලේඛනය වැඩි විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මෙම ලේඛනයම විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මෙම ලේඛනයම දිගට සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මෙම ලේඛනයම පැහැදිලිව සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මෙම ලේඛනයම ගැඹුරට සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මෙම ලේඛනයම වැඩි විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු ලියවිල්ල විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු ලියවිල්ල දිගට සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු ලියවිල්ල පැහැදිලිව සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු ලියවිල්ල ගැඹුරට සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු ලියවිල්ල වැඩි විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු දත්තය විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු දත්තය දිගට සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු දත්තය පැහැදිලිව සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු දත්තය ගැඹුරට සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මුළු දත්තය වැඩි විස්තරෙන් සාරාංශ කරන්න,SUMMARIZE_DOC_LONG
+මේක කියවන්න,READ
+මේක කියවලා දෙන්න,READ
+මේක හඬින් කියවන්න,READ
+මේක කියවන්න පුළුවන්ද,READ
+මේක කියවලා කියන්න,READ
+මෙම කොටස කියවන්න,READ
+මෙම කොටස කියවලා දෙන්න,READ
+මෙම කොටස හඬින් කියවන්න,READ
+මෙම කොටස කියවන්න පුළුවන්ද,READ
+මෙම කොටස කියවලා කියන්න,READ
+දැනට තියෙන කොටස කියවන්න,READ
+දැනට තියෙන කොටස කියවලා දෙන්න,READ
+දැනට තියෙන කොටස හඬින් කියවන්න,READ
+දැනට තියෙන කොටස කියවන්න පුළුවන්ද,READ
+දැනට තියෙන කොටස කියවලා කියන්න,READ
+මාතෘකා පෙන්වන්න,SECTIONS
+මාතෘකා දැක්වන්න,SECTIONS
+මාතෘකා ලැයිස්තුව පෙන්වන්න,SECTIONS
+මාතෘකා විස්තර පෙන්වන්න,SECTIONS
+මාතෘකා අරගෙන පෙන්වන්න,SECTIONS
+කොටස් පෙන්වන්න,SECTIONS
+කොටස් දැක්වන්න,SECTIONS
+කොටස් ලැයිස්තුව පෙන්වන්න,SECTIONS
+කොටස් විස්තර පෙන්වන්න,SECTIONS
+කොටස් අරගෙන පෙන්වන්න,SECTIONS
+සෙක්ෂන් පෙන්වන්න,SECTIONS
+සෙක්ෂන් දැක්වන්න,SECTIONS
+සෙක්ෂන් ලැයිස්තුව පෙන්වන්න,SECTIONS
+සෙක්ෂන් විස්තර පෙන්වන්න,SECTIONS
+සෙක්ෂන් අරගෙන පෙන්වන්න,SECTIONS
+ශීර්ෂක පෙන්වන්න,SECTIONS
+ශීර්ෂක දැක්වන්න,SECTIONS
+ශීර්ෂක ලැයිස්තුව පෙන්වන්න,SECTIONS
+ශීර්ෂක විස්තර පෙන්වන්න,SECTIONS
+ශීර්ෂක අරගෙන පෙන්වන්න,SECTIONS
+අංශ පෙන්වන්න,SECTIONS
+අංශ දැක්වන්න,SECTIONS
+අංශ ලැයිස්තුව පෙන්වන්න,SECTIONS
+අංශ විස්තර පෙන්වන්න,SECTIONS
+අංශ අරගෙන පෙන්වන්න,SECTIONS
+කෙටි උත්තර දෙන්න,ANSWER_SHORT
+කෙටි පිළිතුර දෙන්න,ANSWER_SHORT
+කෙටි විස්තර දෙන්න,ANSWER_SHORT
+කෙටි පැහැදිලි කිරීම දෙන්න,ANSWER_SHORT
+කෙටි පිළිතුරක් දෙන්න,ANSWER_SHORT
+පොඩි උත්තර දෙන්න,ANSWER_SHORT
+පොඩි පිළිතුර දෙන්න,ANSWER_SHORT
+පොඩි විස්තර දෙන්න,ANSWER_SHORT
+පොඩි පැහැදිලි කිරීම දෙන්න,ANSWER_SHORT
+පොඩි පිළිතුරක් දෙන්න,ANSWER_SHORT
+කෙටියෙන් උත්තර දෙන්න,ANSWER_SHORT
+කෙටියෙන් පිළිතුර දෙන්න,ANSWER_SHORT
+කෙටියෙන් විස්තර දෙන්න,ANSWER_SHORT
+කෙටියෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_SHORT
+කෙටියෙන් පිළිතුරක් දෙන්න,ANSWER_SHORT
+ඉක්මනට උත්තර දෙන්න,ANSWER_SHORT
+ඉක්මනට පිළිතුර දෙන්න,ANSWER_SHORT
+ඉක්මනට විස්තර දෙන්න,ANSWER_SHORT
+ඉක්මනට පැහැදිලි කිරීම දෙන්න,ANSWER_SHORT
+ඉක්මනට පිළිතුරක් දෙන්න,ANSWER_SHORT
+අඩු වචන වලින් උත්තර දෙන්න,ANSWER_SHORT
+අඩු වචන වලින් පිළිතුර දෙන්න,ANSWER_SHORT
+අඩු වචන වලින් විස්තර දෙන්න,ANSWER_SHORT
+අඩු වචන වලින් පැහැදිලි කිරීම දෙන්න,ANSWER_SHORT
+අඩු වචන වලින් පිළිතුරක් දෙන්න,ANSWER_SHORT
+මධ්‍යම උත්තර දෙන්න,ANSWER_MEDIUM
+මධ්‍යම පිළිතුර දෙන්න,ANSWER_MEDIUM
+මධ්‍යම විස්තර දෙන්න,ANSWER_MEDIUM
+මධ්‍යම පැහැදිලි කිරීම දෙන්න,ANSWER_MEDIUM
+මධ්‍යම පිළිතුරක් දෙන්න,ANSWER_MEDIUM
+සාමාන්‍ය උත්තර දෙන්න,ANSWER_MEDIUM
+සාමාන්‍ය පිළිතුර දෙන්න,ANSWER_MEDIUM
+සාමාන්‍ය විස්තර දෙන්න,ANSWER_MEDIUM
+සාමාන්‍ය පැහැදිලි කිරීම දෙන්න,ANSWER_MEDIUM
+සාමාන්‍ය පිළිතුරක් දෙන්න,ANSWER_MEDIUM
+ටිකක් විස්තරෙන් උත්තර දෙන්න,ANSWER_MEDIUM
+ටිකක් විස්තරෙන් පිළිතුර දෙන්න,ANSWER_MEDIUM
+ටිකක් විස්තරෙන් විස්තර දෙන්න,ANSWER_MEDIUM
+ටිකක් විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_MEDIUM
+ටිකක් විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_MEDIUM
+මැද දිග උත්තර දෙන්න,ANSWER_MEDIUM
+මැද දිග පිළිතුර දෙන්න,ANSWER_MEDIUM
+මැද දිග විස්තර දෙන්න,ANSWER_MEDIUM
+මැද දිග පැහැදිලි කිරීම දෙන්න,ANSWER_MEDIUM
+මැද දිග පිළිතුරක් දෙන්න,ANSWER_MEDIUM
+මධ්‍යම දිගට උත්තර දෙන්න,ANSWER_MEDIUM
+මධ්‍යම දිගට පිළිතුර දෙන්න,ANSWER_MEDIUM
+මධ්‍යම දිගට විස්තර දෙන්න,ANSWER_MEDIUM
+මධ්‍යම දිගට පැහැදිලි කිරීම දෙන්න,ANSWER_MEDIUM
+මධ්‍යම දිගට පිළිතුරක් දෙන්න,ANSWER_MEDIUM
+විස්තරෙන් උත්තර දෙන්න,ANSWER_LONG
+විස්තරෙන් පිළිතුර දෙන්න,ANSWER_LONG
+විස්තරෙන් විස්තර දෙන්න,ANSWER_LONG
+විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_LONG
+විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_LONG
+දිගට උත්තර දෙන්න,ANSWER_LONG
+දිගට පිළිතුර දෙන්න,ANSWER_LONG
+දිගට විස්තර දෙන්න,ANSWER_LONG
+දිගට පැහැදිලි කිරීම දෙන්න,ANSWER_LONG
+දිගට පිළිතුරක් දෙන්න,ANSWER_LONG
+පැහැදිලිව උත්තර දෙන්න,ANSWER_LONG
+පැහැදිලිව පිළිතුර දෙන්න,ANSWER_LONG
+පැහැදිලිව විස්තර දෙන්න,ANSWER_LONG
+පැහැදිලිව පැහැදිලි කිරීම දෙන්න,ANSWER_LONG
+පැහැදිලිව පිළිතුරක් දෙන්න,ANSWER_LONG
+ගැඹුරට උත්තර දෙන්න,ANSWER_LONG
+ගැඹුරට පිළිතුර දෙන්න,ANSWER_LONG
+ගැඹුරට විස්තර දෙන්න,ANSWER_LONG
+ගැඹුරට පැහැදිලි කිරීම දෙන්න,ANSWER_LONG
+ගැඹුරට පිළිතුරක් දෙන්න,ANSWER_LONG
+වැඩි විස්තරෙන් උත්තර දෙන්න,ANSWER_LONG
+වැඩි විස්තරෙන් පිළිතුර දෙන්න,ANSWER_LONG
+වැඩි විස්තරෙන් විස්තර දෙන්න,ANSWER_LONG
+වැඩි විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_LONG
+වැඩි විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_LONG
+මේ කොටසෙන් කෙටි උත්තර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් කෙටි පිළිතුර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් කෙටි විස්තර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් කෙටි පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් කෙටි පිළිතුරක් දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් පොඩි උත්තර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් පොඩි පිළිතුර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් පොඩි විස්තර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් පොඩි පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් පොඩි පිළිතුරක් දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් කෙටියෙන් උත්තර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් කෙටියෙන් පිළිතුර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් කෙටියෙන් විස්තර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් කෙටියෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් කෙටියෙන් පිළිතුරක් දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් ඉක්මනට උත්තර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් ඉක්මනට පිළිතුර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් ඉක්මනට විස්තර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් ඉක්මනට පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් ඉක්මනට පිළිතුරක් දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් අඩු වචන වලින් උත්තර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් අඩු වචන වලින් පිළිතුර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් අඩු වචන වලින් විස්තර දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් අඩු වචන වලින් පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් අඩු වචන වලින් පිළිතුරක් දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් කෙටි උත්තර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් කෙටි පිළිතුර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් කෙටි විස්තර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් කෙටි පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් කෙටි පිළිතුරක් දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් පොඩි උත්තර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් පොඩි පිළිතුර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් පොඩි විස්තර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් පොඩි පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් පොඩි පිළිතුරක් දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් කෙටියෙන් උත්තර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් කෙටියෙන් පිළිතුර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් කෙටියෙන් විස්තර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් කෙටියෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් කෙටියෙන් පිළිතුරක් දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් ඉක්මනට උත්තර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් ඉක්මනට පිළිතුර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් ඉක්මනට විස්තර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් ඉක්මනට පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් ඉක්මනට පිළිතුරක් දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් අඩු වචන වලින් උත්තර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් අඩු වචන වලින් පිළිතුර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් අඩු වචන වලින් විස්තර දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් අඩු වචන වලින් පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_SHORT
+මෙම කොටසෙන් අඩු වචන වලින් පිළිතුරක් දෙන්න,ANSWER_CHUNK_SHORT
+මේ කොටසෙන් මධ්‍යම උත්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මධ්‍යම පිළිතුර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මධ්‍යම විස්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මධ්‍යම පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මධ්‍යම පිළිතුරක් දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් සාමාන්‍ය උත්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් සාමාන්‍ය පිළිතුර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් සාමාන්‍ය විස්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් සාමාන්‍ය පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් සාමාන්‍ය පිළිතුරක් දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් ටිකක් විස්තරෙන් උත්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් ටිකක් විස්තරෙන් පිළිතුර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් ටිකක් විස්තරෙන් විස්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් ටිකක් විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් ටිකක් විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මැද දිග උත්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මැද දිග පිළිතුර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මැද දිග විස්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මැද දිග පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මැද දිග පිළිතුරක් දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මධ්‍යම දිගට උත්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මධ්‍යම දිගට පිළිතුර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මධ්‍යම දිගට විස්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මධ්‍යම දිගට පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් මධ්‍යම දිගට පිළිතුරක් දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මධ්‍යම උත්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මධ්‍යම පිළිතුර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මධ්‍යම විස්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මධ්‍යම පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මධ්‍යම පිළිතුරක් දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් සාමාන්‍ය උත්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් සාමාන්‍ය පිළිතුර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් සාමාන්‍ය විස්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් සාමාන්‍ය පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් සාමාන්‍ය පිළිතුරක් දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් ටිකක් විස්තරෙන් උත්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් ටිකක් විස්තරෙන් පිළිතුර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් ටිකක් විස්තරෙන් විස්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් ටිකක් විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් ටිකක් විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මැද දිග උත්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මැද දිග පිළිතුර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මැද දිග විස්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මැද දිග පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මැද දිග පිළිතුරක් දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මධ්‍යම දිගට උත්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මධ්‍යම දිගට පිළිතුර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මධ්‍යම දිගට විස්තර දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මධ්‍යම දිගට පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_MEDIUM
+මෙම කොටසෙන් මධ්‍යම දිගට පිළිතුරක් දෙන්න,ANSWER_CHUNK_MEDIUM
+මේ කොටසෙන් විස්තරෙන් උත්තර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් විස්තරෙන් පිළිතුර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් විස්තරෙන් විස්තර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් දිගට උත්තර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් දිගට පිළිතුර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් දිගට විස්තර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් දිගට පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් දිගට පිළිතුරක් දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් පැහැදිලිව උත්තර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් පැහැදිලිව පිළිතුර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් පැහැදිලිව විස්තර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් පැහැදිලිව පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් පැහැදිලිව පිළිතුරක් දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් ගැඹුරට උත්තර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් ගැඹුරට පිළිතුර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් ගැඹුරට විස්තර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් ගැඹුරට පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් ගැඹුරට පිළිතුරක් දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් වැඩි විස්තරෙන් උත්තර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් වැඩි විස්තරෙන් පිළිතුර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් වැඩි විස්තරෙන් විස්තර දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් වැඩි විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_LONG
+මේ කොටසෙන් වැඩි විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් විස්තරෙන් උත්තර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් විස්තරෙන් පිළිතුර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් විස්තරෙන් විස්තර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් දිගට උත්තර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් දිගට පිළිතුර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් දිගට විස්තර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් දිගට පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් දිගට පිළිතුරක් දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් පැහැදිලිව උත්තර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් පැහැදිලිව පිළිතුර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් පැහැදිලිව විස්තර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් පැහැදිලිව පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් පැහැදිලිව පිළිතුරක් දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් ගැඹුරට උත්තර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් ගැඹුරට පිළිතුර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් ගැඹුරට විස්තර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් ගැඹුරට පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් ගැඹුරට පිළිතුරක් දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් වැඩි විස්තරෙන් උත්තර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් වැඩි විස්තරෙන් පිළිතුර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් වැඩි විස්තරෙන් විස්තර දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් වැඩි විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_CHUNK_LONG
+මෙම කොටසෙන් වැඩි විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_CHUNK_LONG
+මුළු ලේඛනය කෙටි උත්තර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය කෙටි පිළිතුර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය කෙටි විස්තර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය කෙටි පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය කෙටි පිළිතුරක් දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය පොඩි උත්තර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය පොඩි පිළිතුර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය පොඩි විස්තර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය පොඩි පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය පොඩි පිළිතුරක් දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය කෙටියෙන් උත්තර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය කෙටියෙන් පිළිතුර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය කෙටියෙන් විස්තර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය කෙටියෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය කෙටියෙන් පිළිතුරක් දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය ඉක්මනට උත්තර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය ඉක්මනට පිළිතුර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය ඉක්මනට විස්තර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය ඉක්මනට පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය ඉක්මනට පිළිතුරක් දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය අඩු වචන වලින් උත්තර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය අඩු වචන වලින් පිළිතුර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය අඩු වචන වලින් විස්තර දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය අඩු වචන වලින් පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය අඩු වචන වලින් පිළිතුරක් දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටි උත්තර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටි පිළිතුර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටි විස්තර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටි පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටි පිළිතුරක් දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය පොඩි උත්තර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය පොඩි පිළිතුර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය පොඩි විස්තර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය පොඩි පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය පොඩි පිළිතුරක් දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටියෙන් උත්තර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටියෙන් පිළිතුර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටියෙන් විස්තර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටියෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය කෙටියෙන් පිළිතුරක් දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය ඉක්මනට උත්තර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය ඉක්මනට පිළිතුර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය ඉක්මනට විස්තර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය ඉක්මනට පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය ඉක්මනට පිළිතුරක් දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය අඩු වචන වලින් උත්තර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය අඩු වචන වලින් පිළිතුර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය අඩු වචන වලින් විස්තර දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය අඩු වචන වලින් පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_SHORT
+සම්පූර්ණ ලේඛනය අඩු වචන වලින් පිළිතුරක් දෙන්න,ANSWER_DOC_SHORT
+මුළු ලේඛනය මධ්‍යම උත්තර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මධ්‍යම පිළිතුර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මධ්‍යම විස්තර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මධ්‍යම පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මධ්‍යම පිළිතුරක් දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය සාමාන්‍ය උත්තර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය සාමාන්‍ය පිළිතුර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය සාමාන්‍ය විස්තර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය සාමාන්‍ය පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය සාමාන්‍ය පිළිතුරක් දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය ටිකක් විස්තරෙන් උත්තර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය ටිකක් විස්තරෙන් පිළිතුර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය ටිකක් විස්තරෙන් විස්තර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය ටිකක් විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය ටිකක් විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මැද දිග උත්තර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මැද දිග පිළිතුර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මැද දිග විස්තර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මැද දිග පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මැද දිග පිළිතුරක් දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මධ්‍යම දිගට උත්තර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මධ්‍යම දිගට පිළිතුර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මධ්‍යම දිගට විස්තර දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මධ්‍යම දිගට පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය මධ්‍යම දිගට පිළිතුරක් දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම උත්තර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම පිළිතුර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම විස්තර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම පිළිතුරක් දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය සාමාන්‍ය උත්තර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය සාමාන්‍ය පිළිතුර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය සාමාන්‍ය විස්තර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය සාමාන්‍ය පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය සාමාන්‍ය පිළිතුරක් දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය ටිකක් විස්තරෙන් උත්තර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය ටිකක් විස්තරෙන් පිළිතුර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය ටිකක් විස්තරෙන් විස්තර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය ටිකක් විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය ටිකක් විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මැද දිග උත්තර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මැද දිග පිළිතුර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මැද දිග විස්තර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මැද දිග පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මැද දිග පිළිතුරක් දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම දිගට උත්තර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම දිගට පිළිතුර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම දිගට විස්තර දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම දිගට පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_MEDIUM
+සම්පූර්ණ ලේඛනය මධ්‍යම දිගට පිළිතුරක් දෙන්න,ANSWER_DOC_MEDIUM
+මුළු ලේඛනය විස්තරෙන් උත්තර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය විස්තරෙන් පිළිතුර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය විස්තරෙන් විස්තර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය දිගට උත්තර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය දිගට පිළිතුර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය දිගට විස්තර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය දිගට පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය දිගට පිළිතුරක් දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය පැහැදිලිව උත්තර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය පැහැදිලිව පිළිතුර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය පැහැදිලිව විස්තර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය පැහැදිලිව පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය පැහැදිලිව පිළිතුරක් දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය ගැඹුරට උත්තර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය ගැඹුරට පිළිතුර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය ගැඹුරට විස්තර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය ගැඹුරට පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය ගැඹුරට පිළිතුරක් දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය වැඩි විස්තරෙන් උත්තර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය වැඩි විස්තරෙන් පිළිතුර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය වැඩි විස්තරෙන් විස්තර දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය වැඩි විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_LONG
+මුළු ලේඛනය වැඩි විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය විස්තරෙන් උත්තර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය විස්තරෙන් පිළිතුර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය විස්තරෙන් විස්තර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය දිගට උත්තර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය දිගට පිළිතුර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය දිගට විස්තර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය දිගට පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය දිගට පිළිතුරක් දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය පැහැදිලිව උත්තර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය පැහැදිලිව පිළිතුර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය පැහැදිලිව විස්තර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය පැහැදිලිව පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය පැහැදිලිව පිළිතුරක් දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය ගැඹුරට උත්තර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය ගැඹුරට පිළිතුර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය ගැඹුරට විස්තර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය ගැඹුරට පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය ගැඹුරට පිළිතුරක් දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය වැඩි විස්තරෙන් උත්තර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය වැඩි විස්තරෙන් පිළිතුර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය වැඩි විස්තරෙන් විස්තර දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය වැඩි විස්තරෙන් පැහැදිලි කිරීම දෙන්න,ANSWER_DOC_LONG
+සම්පූර්ණ ලේඛනය වැඩි විස්තරෙන් පිළිතුරක් දෙන්න,ANSWER_DOC_LONG
+AI සොයන්න,SEARCH
+AI හොයන්න,SEARCH
+AI සෙවීමක් කරන්න,SEARCH
+AI සොදිසි කරන්න,SEARCH
+AI සර්ච් කරන්න,SEARCH
+දත්ත සොයන්න,SEARCH
+දත්ත හොයන්න,SEARCH
+දත්ත සෙවීමක් කරන්න,SEARCH
+දත්ත සොදිසි කරන්න,SEARCH
+දත්ත සර්ච් කරන්න,SEARCH
+නිගමනය සොයන්න,SEARCH
+නිගමනය හොයන්න,SEARCH
+නිගමනය සෙවීමක් කරන්න,SEARCH
+නිගමනය සොදිසි කරන්න,SEARCH
+නිගමනය සර්ච් කරන්න,SEARCH
+හැදින්වීම සොයන්න,SEARCH
+හැදින්වීම හොයන්න,SEARCH
+හැදින්වීම සෙවීමක් කරන්න,SEARCH
+හැදින්වීම සොදිසි කරන්න,SEARCH
+හැදින්වීම සර්ච් කරන්න,SEARCH
+ප්‍රතිඵල සොයන්න,SEARCH
+ප්‍රතිඵල හොයන්න,SEARCH
+ප්‍රතිඵල සෙවීමක් කරන්න,SEARCH
+ප්‍රතිඵල සොදිසි කරන්න,SEARCH
+ප්‍රතිඵල සර්ච් කරන්න,SEARCH
+ක්‍රමවේදය සොයන්න,SEARCH
+ක්‍රමවේදය හොයන්න,SEARCH
+ක්‍රමවේදය සෙවීමක් කරන්න,SEARCH
+ක්‍රමවේදය සොදිසි කරන්න,SEARCH
+ක්‍රමවේදය සර්ච් කරන්න,SEARCH
+සාකච්ඡාව සොයන්න,SEARCH
+සාකච්ඡාව හොයන්න,SEARCH
+සාකච්ඡාව සෙවීමක් කරන්න,SEARCH
+සාකච්ඡාව සොදිසි කරන්න,SEARCH
+සාකච්ඡාව සර්ච් කරන්න,SEARCH
+විශ්ලේෂණ සොයන්න,SEARCH
+විශ්ලේෂණ හොයන්න,SEARCH
+විශ්ලේෂණ සෙවීමක් කරන්න,SEARCH
+විශ්ලේෂණ සොදිසි කරන්න,SEARCH
+විශ්ලේෂණ සර්ච් කරන්න,SEARCH
+ආරම්භය සොයන්න,SEARCH
+ආරම්භය හොයන්න,SEARCH
+ආරම්භය සෙවීමක් කරන්න,SEARCH
+ආරම්භය සොදිසි කරන්න,SEARCH
+ආරම්භය සර්ච් කරන්න,SEARCH
+අවසානය සොයන්න,SEARCH
+අවසානය හොයන්න,SEARCH
+අවසානය සෙවීමක් කරන්න,SEARCH
+අවසානය සොදිසි කරන්න,SEARCH
+අවසානය සර්ච් කරන්න,SEARCH
+මම කොහෙද ඉන්නේ,WHERE
+දැනට කොහෙද,WHERE
+මේ කොටස මොකක්ද,WHERE
+දැනට ඉන්නේ මොන කොටසද,WHERE
+මගේ තැන කියන්න,WHERE
+දැනට කොටස කියන්න,WHERE
+මේක මොන කොටසද,WHERE
+කොහෙද කියලා කියන්න,WHERE
+දැනට ඉන්න තැන,WHERE
+මම දැන් කොහෙද,WHERE
+මේ කොටස නම මොකක්ද,WHERE
+දැනට කොටස මොකක්ද,WHERE
+මේක මොන අංශයද,WHERE
+මම ඉන්නේ කවුද කොටසෙද,WHERE
+දැනට පරිච්ඡේදය මොකක්ද,WHERE
+මේ කොටස හදුනාගන්න,WHERE
+තැන පෙන්වන්න,WHERE
+position කියන්න,WHERE
+මම ඉන්නේ කොටස කොහෙද,WHERE
+දැනට කියවන්නේ මොන කොටසද,WHERE
+මේක title එක මොකක්ද,WHERE
+මේ කොටසේ නම,WHERE
+කොටස නම කියන්න,WHERE
+දැනට කොටස එකේ නම,WHERE
+මම කොහේද තියෙන්නේ,WHERE
+දැනට ඉන්නෙ කොහේද,WHERE
+මේ කොටස මොකක්ද ද,WHERE
+කොහෙද ඉන්නේ,WHERE
+මගේ current section එක,WHERE
+මේක current කොටසද,WHERE
+නවත්වන්න,STOP
+නවතන්න,STOP
+දැන් නවත්වන්න,STOP
+නවත්වලා දාන්න,STOP
+අතහරින්න,STOP
+නවත්වන්න දැන්,STOP
+stop,STOP
+pause,STOP
+stop කරන්න,STOP
+pause කරන්න,STOP
+නවතන්න දැන්,STOP
+කතා නවත්වන්න,STOP
+කියවීම නවත්වන්න,STOP
+නවත්වන්න කියවීම,STOP
+දැන් ඉවරයි,STOP
+හරි නවත්වන්න,STOP
+දැන් ඇති,STOP
+අපි නවත්වමු,STOP
+හරි stop,STOP
+stop යමු,STOP
+pause යමු,STOP
+නවත්වන්න ටිකක්,STOP
+ටිකක් නවත්තන්න,STOP
+නවත්තන්න,STOP
+නවත්වනවා,STOP
+අස්සෙන් නවත්වන්න,STOP
+නවත්වලා ඉන්න,STOP
+stop වන්න,STOP
+pause වන්න,STOP
+අතහැරලා දාන්න,STOP
+දෙවැනි කොටසට යන්න,JUMP_SECTION
+තුන්වැනි කොටසට යන්න,JUMP_SECTION
+හතරවැනි කොටසට යන්න,JUMP_SECTION
+පස්වැනි කොටසට යන්න,JUMP_SECTION
+කොටස 2 ට යන්න,JUMP_SECTION
+කොටස 3 ට යන්න,JUMP_SECTION
+කොටස 4 ට යන්න,JUMP_SECTION
+කොටස 5 ට යන්න,JUMP_SECTION
+අංශය 2 ට යන්න,JUMP_SECTION
+අංශය 3 ට යන්න,JUMP_SECTION
+පරිච්ඡේදය 2 ට යන්න,JUMP_SECTION
+පරිච්ඡේද 3 ට යන්න,JUMP_SECTION
+දෙවැනි අංශයට යන්න,JUMP_SECTION
+තුන්වැනි අංශයට යමු,JUMP_SECTION
+පස්වැනි පරිච්ඡේදයට යන්න,JUMP_SECTION
+අංක 2 කොටසට යන්න,JUMP_SECTION
+අංක 3 කොටසට යන්න,JUMP_SECTION
+කොටස දෙකට යන්න,JUMP_SECTION
+කොටස තුනට යන්න,JUMP_SECTION
+කොටස හතරට යන්න,JUMP_SECTION
+කොටස පහට යන්න,JUMP_SECTION
+කොටස් දෙවැනියට යන්න,JUMP_SECTION
+කොටස් තුන්වැනියට යන්න,JUMP_SECTION
+section 2 ට යන්න,JUMP_SECTION
+section 3 ට යන්න,JUMP_SECTION
+දෙවැනි කොටසට යමු,JUMP_SECTION
+තුන්වැනි කොටසට යමු,JUMP_SECTION
+කොටස අටට යන්න,JUMP_SECTION
+කොටස 8 ට යන්න,JUMP_SECTION
+අංශය අටට යන්න,JUMP_SECTION
+පරිච්ඡේදය අටට යන්න,JUMP_SECTION
+දෙවැනි කොටස කියවන්න,READ_SECTION
+තුන්වැනි කොටස කියවන්න,READ_SECTION
+හතරවැනි කොටස කියවන්න,READ_SECTION
+පස්වැනි කොටස කියවන්න,READ_SECTION
+කොටස 2 කියවන්න,READ_SECTION
+කොටස 3 කියවන්න,READ_SECTION
+කොටස 4 කියවන්න,READ_SECTION
+කොටස 5 කියවන්න,READ_SECTION
+අංශය 2 කියවන්න,READ_SECTION
+අංශය 3 කියවන්න,READ_SECTION
+පරිච්ඡේදය 2 කියවන්න,READ_SECTION
+පරිච්ඡේද 3 කියවන්න,READ_SECTION
+දෙවැනි අංශය කියවන්න,READ_SECTION
+තුන්වැනි අංශය කියවන්න,READ_SECTION
+පස්වැනි පරිච්ඡේදය කියවන්න,READ_SECTION
+අංක 2 කොටස කියවන්න,READ_SECTION
+අංක 3 කොටස කියවන්න,READ_SECTION
+කොටස දෙක කියවන්න,READ_SECTION
+කොටස තුන කියවන්න,READ_SECTION
+කොටස හතර කියවන්න,READ_SECTION
+කොටස පහ කියවන්න,READ_SECTION
+කොටස් දෙවැනිය කියවන්න,READ_SECTION
+කොටස් තුන්වැනිය කියවන්න,READ_SECTION
+section 2 කියවන්න,READ_SECTION
+section 3 කියවන්න,READ_SECTION
+දෙවැනි කොටස කියවපන්,READ_SECTION
+තුන්වැනි කොටස කියවපන්,READ_SECTION
+කොටස 8 කියවන්න,READ_SECTION
+කොටස අට කියවන්න,READ_SECTION
+අංශය අට කියවන්න,READ_SECTION
+පරිච්ඡේදය අට කියවන්න,READ_SECTION
+සාවාන්ෂය,SUMMARIZE_DOC_LONG
+සරාන්ෂය,SUMMARIZE_DOC_LONG
+සරංච,SUMMARIZE_DOC_LONG
+ඉඩාරියේට යන්න,NEXT
+චිද්‍රියට,NEXT
+පසුපාසයන්න,PREV
+හ්ම්,UNKNOWN
+අන්න,UNKNOWN
+කරන්න,UNKNOWN
+හරි,UNKNOWN
+ඔව්,UNKNOWN
+දැන්,UNKNOWN
+ඇ,UNKNOWN
+ම්,UNKNOWN
+නෑ,UNKNOWN
+ආ,UNKNOWN
+කියන්න,UNKNOWN
+හෙලෝ,UNKNOWN
+hello,UNKNOWN
+මට තේරෙන්නෑ,UNKNOWN
+ඒ මොකක්ද,UNKNOWN
+ඉතින්,UNKNOWN
+හොඳයි,UNKNOWN
+ගූගල් එකේ බලන්න,UNKNOWN
+spotify ඇරලා දෙන්න,UNKNOWN
+whatsapp message එකක් යවන්න,UNKNOWN
+මට කෝල් එකක් දාන්න,UNKNOWN
+සංගීතය දාන්න,UNKNOWN
+ටිකක් ඉන්න,UNKNOWN
+අපි බලමු,UNKNOWN
+අනේ,UNKNOWN
+එහෙමද,UNKNOWN
+හරි නේ,UNKNOWN
+ok,UNKNOWN
+yes,UNKNOWN
+no,UNKNOWN
+මට අමාරුයි,UNKNOWN
+මම දන්නෙ නෑ,UNKNOWN
+ඔයා කවුද,UNKNOWN
+ආයෙත්,UNKNOWN
+තව,UNKNOWN
+වෙලා,UNKNOWN
+එක,UNKNOWN
+දෙක,UNKNOWN
+තුන,UNKNOWN
+නිකං,UNKNOWN
+google බලන්න,UNKNOWN
+youtube දාන්න,UNKNOWN
+spotify දාන්න,UNKNOWN
+whatsapp යවන්න,UNKNOWN
+කෝල් එකක් දාන්න,UNKNOWN
+කැමරා එක අරින්න,UNKNOWN
+wifi අරිනවා,UNKNOWN
+battery බැහැලා,UNKNOWN
+මට හොඳට ඇහෙන්නෑ,UNKNOWN
+මට බෑ,UNKNOWN
+හ්ම් හ්ම්,UNKNOWN
+ආ ආ,UNKNOWN
+මොකක්,UNKNOWN
+හරි හරි,UNKNOWN
+එහෙම නෑ,UNKNOWN
+නවතන්න දැන්ම,UNKNOWN
+කොටස 6 ට යන්න,JUMP_SECTION
+කොටස 7 ට යන්න,JUMP_SECTION
+කොටස 9 ට යන්න,JUMP_SECTION
+කොටස 10 ට යන්න,JUMP_SECTION
+කොටස 11 ට යන්න,JUMP_SECTION
+කොටස 12 ට යන්න,JUMP_SECTION
+කොටස 13 ට යන්න,JUMP_SECTION
+කොටස 14 ට යන්න,JUMP_SECTION
+කොටස 15 ට යන්න,JUMP_SECTION
+අංශය 6 ට යන්න,JUMP_SECTION
+අංශය 7 ට යන්න,JUMP_SECTION
+අංශය 8 ට යන්න,JUMP_SECTION
+අංශය 9 ට යන්න,JUMP_SECTION
+අංශය 10 ට යන්න,JUMP_SECTION
+පරිච්ඡේදය 6 ට යන්න,JUMP_SECTION
+පරිච්ඡේදය 7 ට යන්න,JUMP_SECTION
+පරිච්ඡේදය 8 ට යන්න,JUMP_SECTION
+පරිච්ඡේදය 9 ට යන්න,JUMP_SECTION
+පරිච්ඡේදය 10 ට යන්න,JUMP_SECTION
+හයවැනි කොටසට යන්න,JUMP_SECTION
+හත්වැනි කොටසට යන්න,JUMP_SECTION
+අටවැනි කොටසට යන්න,JUMP_SECTION
+නවවැනි කොටසට යන්න,JUMP_SECTION
+දහවැනි කොටසට යන්න,JUMP_SECTION
+එකොළොස්වැනි කොටසට යන්න,JUMP_SECTION
+දොළොස්වැනි කොටසට යන්න,JUMP_SECTION
+දහතුන්වැනි කොටසට යන්න,JUMP_SECTION
+දහහතරවැනි කොටසට යන්න,JUMP_SECTION
+පහලොස්වැනි කොටසට යන්න,JUMP_SECTION
+කොටස හය ට යන්න,JUMP_SECTION
+කොටස හත ට යන්න,JUMP_SECTION
+කොටස අට ට යන්න,JUMP_SECTION
+කොටස නවය ට යන්න,JUMP_SECTION
+කොටස දහය ට යන්න,JUMP_SECTION
+section 6 ට යන්න,JUMP_SECTION
+section 7 ට යන්න,JUMP_SECTION
+section 8 ට යන්න,JUMP_SECTION
+අංක 6 කොටසට යන්න,JUMP_SECTION
+අංක 7 කොටසට යන්න,JUMP_SECTION
+කොටස 6 කියවන්න,READ_SECTION
+කොටස 7 කියවන්න,READ_SECTION
+කොටස 9 කියවන්න,READ_SECTION
+කොටස 10 කියවන්න,READ_SECTION
+කොටස 11 කියවන්න,READ_SECTION
+කොටස 12 කියවන්න,READ_SECTION
+කොටස 13 කියවන්න,READ_SECTION
+කොටස 14 කියවන්න,READ_SECTION
+කොටස 15 කියවන්න,READ_SECTION
+අංශය 6 කියවන්න,READ_SECTION
+අංශය 7 කියවන්න,READ_SECTION
+අංශය 8 කියවන්න,READ_SECTION
+අංශය 9 කියවන්න,READ_SECTION
+අංශය 10 කියවන්න,READ_SECTION
+පරිච්ඡේදය 6 කියවන්න,READ_SECTION
+පරිච්ඡේදය 7 කියවන්න,READ_SECTION
+පරිච්ඡේදය 8 කියවන්න,READ_SECTION
+පරිච්ඡේදය 9 කියවන්න,READ_SECTION
+පරිච්ඡේදය 10 කියවන්න,READ_SECTION
+හයවැනි කොටස කියවන්න,READ_SECTION
+හත්වැනි කොටස කියවන්න,READ_SECTION
+අටවැනි කොටස කියවන්න,READ_SECTION
+නවවැනි කොටස කියවන්න,READ_SECTION
+දහවැනි කොටස කියවන්න,READ_SECTION
+එකොළොස්වැනි කොටස කියවන්න,READ_SECTION
+දොළොස්වැනි කොටස කියවන්න,READ_SECTION
+දහතුන්වැනි කොටස කියවන්න,READ_SECTION
+දහහතරවැනි කොටස කියවන්න,READ_SECTION
+පහලොස්වැනි කොටස කියවන්න,READ_SECTION
+කොටස හය කියවන්න,READ_SECTION
+කොටස හත කියවන්න,READ_SECTION
+කොටස නවය කියවන්න,READ_SECTION
+කොටස දහය කියවන්න,READ_SECTION
+section 6 කියවන්න,READ_SECTION
+section 7 කියවන්න,READ_SECTION
+section 8 කියවන්න,READ_SECTION
+අංක 6 කොටස කියවන්න,READ_SECTION
+අංක 7 කොටස කියවන්න,READ_SECTION

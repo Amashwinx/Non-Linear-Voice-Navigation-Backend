@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+from pathlib import Path
 import re
 import pickle
 import faiss
@@ -13,35 +13,73 @@ from tts_sinhala import speak_sinhala
 
 class VoiceNavigator:
     """
-    Non-linear navigation over a temp PDF index.
+    Non-linear navigation over a temp PDF/TXT index.
 
     Supports:
-      - read_section              (read current section)
-      - read_section <n>          (read section by number)
+      - read (read current chunk)
+      - next / prev
+      - jump <idx>
+      - list
+      - where
+      - sections
+      - jump_section <n> / jump section <n>
       - next_section / prev_section
-      - sections (list all headings)
-      - sections_read (TTS read headings list)
-      - jump_section <n>
-      - jump section <n>          (alias)
-      - answer (current SECTION)
-      - answer_chunk (current CHUNK)
-      - answer_doc (whole PDF retrieval; chapter-aware)
-      - list duplicate-fix: don't append section if snippet already starts with section
+      - read_section (current section) / read_section <n> (by section index)
+      - search <query> (chunk-level search + heading lexical fallback)
+      - search_sentence <query> (sentence-level semantic search if sent_index exists)
+      - summarize <small|medium|long> (current chunk)
+      - summarize_doc <small|medium|long> (whole document)
+      - answer <style> : <q> (current section)
+      - answer_chunk <style> : <q> (current chunk)
+      - answer_doc <style> : <q> (whole doc; chapter-aware)
     """
 
+
     def __init__(self, index_path: str, meta_path: str):
+        # -------------------------
+        # Load CHUNK index + metadata
+        # -------------------------
         self.index = faiss.read_index(index_path)
         with open(meta_path, "rb") as f:
             self.meta = pickle.load(f)
 
-        self.embedder = SentenceTransformer("sentence-transformers/paraphrase-multilingual-mpnet-base-v2")
+        self.embedder = SentenceTransformer(
+            "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+        )
         self.client = OpenAI()
 
         self.cur = 0
 
-        # Precompute section map for fast navigation
-        self.section_order, self.section_start_idx = self._build_section_index()
+        # -------------------------
+        # Sentence-level index (optional)
+        # -------------------------
+        self.sent_index = None
+        self.sent_meta = None
 
+        base_dir = Path(index_path).parent
+        sent_index_path = base_dir / "sent_index.bin"
+        sent_meta_path = base_dir / "sent_meta.pkl"
+
+        if sent_index_path.exists() and sent_meta_path.exists():
+            print("✅ Sentence index detected — loading...")
+            self.sent_index = faiss.read_index(str(sent_index_path))
+            with open(sent_meta_path, "rb") as f:
+                self.sent_meta = pickle.load(f)
+            print(f"✅ Loaded {len(self.sent_meta)} sentences")
+        else:
+            print("⚠️ No sentence index found")
+
+
+ 
+        # -------------------------
+        # Backend TTS memory (IMPORTANT for /command_tts)
+        # -------------------------
+        self.last_spoken_text = ""
+
+        # -------------------------
+        # Section mapping
+        # -------------------------
+        self.section_order, self.section_start_idx = self._build_section_index()
     # ----------------------------
     # Helpers
     # ----------------------------
@@ -82,11 +120,15 @@ class VoiceNavigator:
     def info(self) -> str:
         r = self.meta[self.cur]
         sec = (r.get("section") or "").strip()
-        sec_show = f" | {sec}" if sec and sec != "NO_HEADING" and sec != "SECTION_START" else ""
-        return f"Chunk {self.cur}/{len(self.meta)-1} | Page {r.get('page')} | InPage {r.get('chunk_in_page')}{sec_show}"
+        sec_show = (
+            f" | {sec}" if sec and sec not in ("NO_HEADING", "SECTION_START") else ""
+        )
+        return (
+            f"Chunk {self.cur}/{len(self.meta)-1} | "
+            f"Page {r.get('page')} | InPage {r.get('chunk_in_page')}{sec_show}"
+        )
 
     def _starts_with_section(self, snippet: str, section: str) -> bool:
-        """Fix option A: if snippet already begins with the section heading, don't add section again."""
         if not section:
             return False
         s = snippet.strip().lower()
@@ -99,7 +141,10 @@ class VoiceNavigator:
     def read_current(self, tts: bool = True):
         self.clamp()
         r = self.meta[self.cur]
-        text = r["chunk"]
+        text = r.get("chunk") or ""
+
+        # ✅ store what should be spoken
+        self.last_spoken_text = text
 
         print("\n📍", self.info())
         print(text[:900] + ("..." if len(text) > 900 else ""))
@@ -119,8 +164,8 @@ class VoiceNavigator:
         self.cur = idx
         self.read_current()
 
-    # ----------------------------
-    # List nearby + read list (duplicate fix)
+     # ----------------------------
+    # List nearby + read list
     # ----------------------------
     def list_nearby(self, n: int = 12):
         start = max(0, self.cur - n // 2)
@@ -145,7 +190,6 @@ class VoiceNavigator:
             print(f"{mark} {i:>6} | p{r.get('page')} | {snippet}{sec_short}")
 
     def list_read(self, n: int = 12):
-        """Reads aloud the list items (titles/snippets) so user can navigate hands-free."""
         start = max(0, self.cur - n // 2)
         end = min(len(self.meta), start + n)
 
@@ -161,11 +205,13 @@ class VoiceNavigator:
             else:
                 lines.append(f"{i} වැනි කොටස: {snippet}")
 
+        text_to_read = "\n".join(lines)
+        self.last_spoken_text = text_to_read
         print("\n🔊 Reading list...")
-        speak_sinhala("\n".join(lines))
+        speak_sinhala(text_to_read)
 
-    # ----------------------------
-    # Search (lexical-first for headings, semantic fallback)
+     # ----------------------------
+    # Chunk-level search (lexical heading first, semantic fallback)
     # ----------------------------
     def search_jump(self, query: str, fetch_k: int = 20):
         q = (query or "").strip()
@@ -175,7 +221,9 @@ class VoiceNavigator:
 
         q_low = q.lower()
         heading_keywords = ["අධ්‍යාය", "අධ්යය", "අධ්යාය", "පරිච්ඡේද", "chapter"]
-        looks_like_heading = any(k in q_low for k in heading_keywords) or re.search(r"\b[0-9]{1,3}\b", q_low)
+        looks_like_heading = any(k in q_low for k in heading_keywords) or re.search(
+            r"\b[0-9]{1,3}\b", q_low
+        )
 
         if looks_like_heading:
             best_i = None
@@ -206,13 +254,52 @@ class VoiceNavigator:
         vec = self.embedder.encode([q], convert_to_numpy=True).astype(np.float32)
         faiss.normalize_L2(vec)
         scores, idx = self.index.search(vec, fetch_k)
+
         best = int(idx[0][0])
         self.cur = best
         print(f"\n🔎 (Semantic) Jumped to best match chunk: {best} (score={float(scores[0][0]):.4f})")
         self.read_current(tts=False)
 
+
+    def search_sentence(self, query: str, top_k: int = 5):
+        """
+        Sentence-level semantic search.
+        Finds best matching sentences instead of chunks.
+        """
+
+        if self.sent_index is None or self.sent_meta is None:
+         print("❌ Sentence index not loaded.")
+         return
+
+        q = (query or "").strip()
+        if not q:
+         print("❌ Usage: search_sentence <query>")
+         return
+
+        vec = self.embedder.encode(
+        [q],
+        convert_to_numpy=True
+            ).astype(np.float32)
+
+        faiss.normalize_L2(vec)
+
+        scores, idx = self.sent_index.search(vec, top_k)
+
+        print("\n🔎 Best matching sentences:")
+
+        for rank, sid in enumerate(idx[0]):
+            r = self.sent_meta[int(sid)]
+
+            sec = r.get("section") or "SECTION_START"
+            txt = r.get("text") or ""
+
+            print(
+                f"{rank+1}. "
+                f"(score={float(scores[0][rank]):.3f}) "
+                f"{sec} :: {txt}"
+            )
     # ----------------------------
-    # Section navigation (+ sections_read)
+    # Sections
     # ----------------------------
     def sections(self):
         print("\n📚 Sections found:")
@@ -222,14 +309,15 @@ class VoiceNavigator:
             print(f"  {i}. {label}  (start chunk {start})")
 
     def sections_read(self):
-        """Read aloud the sections list (index + heading + start chunk)."""
         lines = ["අංශ ලැයිස්තුව මෙන්න."]
         for i, sec in enumerate(self.section_order):
             start = self.section_start_idx[sec]
             label = sec if sec != "SECTION_START" else "ශීර්ෂයක් නැති කොටස"
             lines.append(f"{i} වන අංශය: {label}. ආරම්භ කොටස {start}.")
+        text_to_read = "\n".join(lines)
+        self.last_spoken_text = text_to_read
         print("\n🔊 Reading sections...")
-        speak_sinhala("\n".join(lines))
+        speak_sinhala(text_to_read)
 
     def jump_section(self, section_number: int):
         if section_number < 0 or section_number >= len(self.section_order):
@@ -263,7 +351,6 @@ class VoiceNavigator:
         self.read_current(tts=False)
 
     def _read_section_by_title(self, sec: str):
-        """Internal: read a section given the exact section title."""
         start, end = self._section_bounds(sec)
         if start is None:
             print("⚠️ No section info found.")
@@ -278,15 +365,14 @@ class VoiceNavigator:
                 full_text.append(t)
 
         text_to_read = "\n\n".join(full_text)
+
+        # ✅ store for backend MP3
+        self.last_spoken_text = text_to_read
+
         print(text_to_read[:900] + ("..." if len(text_to_read) > 900 else ""))
         speak_sinhala(text_to_read)
 
     def read_section(self, section_number: int | None = None):
-        """
-        Read the whole section aloud.
-        - If section_number is None -> current section
-        - Else -> section by index number
-        """
         if section_number is None:
             sec = self._cur_section()
             self._read_section_by_title(sec)
@@ -298,13 +384,12 @@ class VoiceNavigator:
 
         sec = self.section_order[section_number]
         self._read_section_by_title(sec)
-
     # ----------------------------
     # Summaries
     # ----------------------------
     def summarize(self, style: str):
         self.clamp()
-        text = self.meta[self.cur]["chunk"]
+        text = self.meta[self.cur].get("chunk") or ""
 
         SYSTEM = (
             "You are a Sinhala assistant. Summarize the given Sinhala text.\n\n"
@@ -315,13 +400,20 @@ class VoiceNavigator:
         )
         user_msg = f"Style: {style}\nText:\n{text}"
 
-        out = self.client.chat.completions.create(
-            model="gpt-4o-mini",
-            temperature=0.2,
-            messages=[{"role": "system", "content": SYSTEM},
-                      {"role": "user", "content": user_msg}]
-        ).choices[0].message.content
+        out = (
+            self.client.chat.completions.create(
+                model="gpt-4o-mini",
+                temperature=0.2,
+                messages=[
+                    {"role": "system", "content": SYSTEM},
+                    {"role": "user", "content": user_msg},
+                ],
+            )
+            .choices[0]
+            .message.content
+        )
 
+        self.last_spoken_text = out
         print("\n🧾 SUMMARY:\n", out)
         speak_sinhala(out)
 
@@ -337,7 +429,7 @@ Styles:
 Rules:
 - Cover the whole document (main topics + structure).
 - Do NOT add outside knowledge.
-"""
+""".strip()
 
         batches = []
         cur = ""
@@ -364,25 +456,38 @@ Rules:
         for i, b in enumerate(batches, start=1):
             print(f"🧩 Summarizing batch {i}/{len(batches)}...")
             user_msg = f"Style: medium\nText:\n{b}"
-            out = self.client.chat.completions.create(
-                model="gpt-4o-mini",
-                temperature=0.2,
-                messages=[{"role": "system", "content": SYSTEM},
-                          {"role": "user", "content": user_msg}]
-            ).choices[0].message.content
+            out = (
+                self.client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    temperature=0.2,
+                    messages=[
+                        {"role": "system", "content": SYSTEM},
+                        {"role": "user", "content": user_msg},
+                    ],
+                )
+                .choices[0]
+                .message.content
+            )
             partials.append(out)
 
         print("🧾 Creating final overall summary...")
         combined = "\n\n".join(partials)
         user_msg = f"Style: {style}\nText:\n{combined}"
 
-        final = self.client.chat.completions.create(
-            model="gpt-4o-mini",
-            temperature=0.2,
-            messages=[{"role": "system", "content": SYSTEM},
-                      {"role": "user", "content": user_msg}]
-        ).choices[0].message.content
+        final = (
+            self.client.chat.completions.create(
+                model="gpt-4o-mini",
+                temperature=0.2,
+                messages=[
+                    {"role": "system", "content": SYSTEM},
+                    {"role": "user", "content": user_msg},
+                ],
+            )
+            .choices[0]
+            .message.content
+        )
 
+        self.last_spoken_text = final
         print("\n📄 OVERALL PDF SUMMARY:\n", final)
         speak_sinhala(final)
 
@@ -403,17 +508,23 @@ Styles:
 - small  = concise answer in 2–3 sentences.
 - medium = one paragraph explanation.
 - long   = multi-paragraph detailed explanation in Sinhala.
-"""
+""".strip()
+
         user_msg = f"Question:\n{question}\n\nContext:\n{context}\n\nStyle: {style}"
 
-        return self.client.chat.completions.create(
-            model="gpt-4o-mini",
-            temperature=0.0,
-            messages=[{"role": "system", "content": SYSTEM},
-                      {"role": "user", "content": user_msg}]
-        ).choices[0].message.content
+        return (
+            self.client.chat.completions.create(
+                model="gpt-4o-mini",
+                temperature=0.0,
+                messages=[
+                    {"role": "system", "content": SYSTEM},
+                    {"role": "user", "content": user_msg},
+                ],
+            )
+            .choices[0]
+            .message.content
+        )
 
-    # ✅ Improved: over-fetch + filter short heading-only chunks
     def _retrieve_doc_context(self, query: str, top_k: int = 8) -> str:
         vec = self.embedder.encode([query], convert_to_numpy=True).astype(np.float32)
         faiss.normalize_L2(vec)
@@ -445,12 +556,10 @@ Styles:
             return ""
         parts = []
         for i in range(start, end):
-            r = self.meta[i]
-            parts.append(r.get("chunk") or "")
+            parts.append(self.meta[i].get("chunk") or "")
         return "\n\n".join(p for p in parts if p.strip())
-
-    # ----------------------------
-    # Answer (section/chunk)
+     # ----------------------------
+    # Answer
     # ----------------------------
     def answer(self, question: str, style: str, scope: str = "section"):
         self.clamp()
@@ -469,18 +578,19 @@ Styles:
             return
 
         out = self._ask_openai_with_context(question, context, style)
+        self.last_spoken_text = out
         print(f"\n✅ ANSWER ({label}):\n", out)
         speak_sinhala(out)
 
-    # ✅ Updated: answer_doc becomes chapter-aware
     def answer_doc(self, question: str, style: str):
         q = (question or "").strip()
         q_low = q.lower()
 
         heading_keywords = ["අධ්‍යාය", "අධ්යය", "අධ්යාය", "පරිච්ඡේද", "chapter"]
-        looks_like_heading = any(k in q_low for k in heading_keywords) or re.search(r"\b[0-9]{1,3}\b", q_low)
+        looks_like_heading = any(k in q_low for k in heading_keywords) or re.search(
+            r"\b[0-9]{1,3}\b", q_low
+        )
 
-        # 1) If question mentions a chapter/section, answer from that section directly
         if looks_like_heading:
             best_sec = None
             best_score = -1
@@ -502,71 +612,93 @@ Styles:
                 context = self._retrieve_section_context(best_sec)
                 if context.strip():
                     out = self._ask_openai_with_context(q, context, style)
+                    self.last_spoken_text = out
                     print(f"\n✅ ANSWER (TARGET SECTION: {best_sec}):\n", out)
                     speak_sinhala(out)
                     return
 
-        # 2) Otherwise: normal whole-doc retrieval (improved)
         context = self._retrieve_doc_context(q, top_k=8)
         out = self._ask_openai_with_context(q, context, style)
-        print("\n✅ ANSWER (WHOLE PDF):\n", out)
+        self.last_spoken_text = out
+        print("\n✅ ANSWER (WHOLE DOC):\n", out)
         speak_sinhala(out)
 
+     # ----------------------------
+    # API-friendly command runner
+    # ----------------------------
     def process_command(self, cmd: str) -> str:
-        """
-        PP1 API-friendly command runner.
-        Returns TEXT output instead of waiting for input().
-        TTS is disabled here to keep API fast + clean.
-        """
         cmd = (cmd or "").strip()
+        cmd_low = cmd.lower()
         if not cmd:
             return "❌ Empty command"
 
         buf = io.StringIO()
         with redirect_stdout(buf):
-            if cmd == "exit":
+            if cmd_low == "exit":
                 print("✅ exit (ignored in API mode)")
-            elif cmd == "read":
+
+            elif cmd_low == "read":
+                # ✅ store for backend MP3 (API mode is silent)
+                self.last_spoken_text = (self.meta[self.cur].get("chunk") or "").strip()
                 self.read_current(tts=False)
-            elif cmd == "next":
+
+            elif cmd_low == "next":
                 self.cur += 1
                 self.read_current(tts=False)
-            elif cmd == "prev":
+
+            elif cmd_low == "prev":
                 self.cur -= 1
                 self.read_current(tts=False)
-            elif cmd.startswith("jump "):
+
+            elif cmd_low.startswith("jump "):
                 try:
                     self.jump(int(cmd.split(" ", 1)[1].strip()))
                 except:
                     print("❌ Usage: jump 120")
 
-            elif cmd == "list":
+            elif cmd_low == "list":
                 self.list_nearby()
-            elif cmd == "where":
+
+            elif cmd_low == "where":
                 print("📍", self.info())
 
-            elif cmd == "sections":
+            elif cmd_low == "sections":
                 self.sections()
-            elif cmd == "sections_read":
+
+            elif cmd_low == "sections_read":
                 print("✅ sections_read disabled in API mode (use sections).")
-            elif cmd.startswith("jump_section "):
+
+            elif cmd_low.startswith("jump_section "):
                 try:
                     n = int(cmd.split(" ", 1)[1].strip())
                     self.jump_section(n)
                 except:
                     print("❌ Usage: jump_section 2")
-            elif cmd.startswith("jump section "):
-                # allow "jump section 2"
+
+            elif cmd_low.startswith("jump section "):
                 try:
                     n = int(cmd.split(" ", 2)[2].strip())
                     self.jump_section(n)
                 except:
                     print("❌ Usage: jump section 2")
 
-            elif cmd == "read_section":
-                self.read_section()
-            elif cmd.startswith("read_section "):
-                # read_section by number
+            elif cmd_low == "read_section":
+                # terminal method does TTS; in API we want silent behavior:
+                sec = self._cur_section()
+                start, end = self._section_bounds(sec)
+                if start is None:
+                    print("⚠️ No section info found.")
+                else:
+                    full_text = []
+                    for i in range(start, end):
+                        t = (self.meta[i].get("chunk") or "").strip()
+                        if t:
+                            full_text.append(t)
+                    text_to_read = "\n\n".join(full_text)
+                    self.last_spoken_text = text_to_read
+                    print(text_to_read[:1200] + ("..." if len(text_to_read) > 1200 else ""))
+
+            elif cmd_low.startswith("read_section "):
                 try:
                     n = int(cmd.split(" ", 1)[1].strip())
                     sec = self.section_order[n]
@@ -574,42 +706,49 @@ Styles:
                     if start is None:
                         print("⚠️ No section info found.")
                     else:
-                        print(f"\n🔊 Reading whole section: {sec}  (chunks {start}..{end-1})")
-                        # no TTS in API mode
                         full_text = []
                         for i in range(start, end):
                             t = (self.meta[i].get("chunk") or "").strip()
                             if t:
                                 full_text.append(t)
                         text_to_read = "\n\n".join(full_text)
+
+                        # ✅ store for backend MP3
+                        self.last_spoken_text = text_to_read
+
                         print(text_to_read[:1200] + ("..." if len(text_to_read) > 1200 else ""))
                 except:
                     print("❌ Usage: read_section 2")
 
-            elif cmd == "next_section":
+            elif cmd_low == "next_section":
                 self.next_section()
-            elif cmd == "prev_section":
+
+            elif cmd_low == "prev_section":
                 self.prev_section()
 
-            elif cmd.startswith("search "):
+            elif cmd_low.startswith("search_sentence "):
+                q = cmd.split(" ", 1)[1].strip()
+                self.search_sentence(q)
+
+            elif cmd_low.startswith("search "):
                 q = cmd.split(" ", 1)[1].strip()
                 self.search_jump(q)
 
-            elif cmd.startswith("summarize_doc "):
+            elif cmd_low.startswith("summarize_doc "):
                 style = cmd.split(" ", 1)[1].strip().lower()
                 if style not in ("small", "medium", "long"):
                     print("❌ summarize_doc small|medium|long")
                 else:
                     self.summarize_document(style)
 
-            elif cmd.startswith("summarize "):
+            elif cmd_low.startswith("summarize "):
                 style = cmd.split(" ", 1)[1].strip().lower()
                 if style not in ("small", "medium", "long"):
                     print("❌ summarize small|medium|long")
                 else:
                     self.summarize(style)
 
-            elif cmd.startswith("answer_doc "):
+            elif cmd_low.startswith("answer_doc "):
                 try:
                     rest = cmd[len("answer_doc "):].strip()
                     style_part, q = rest.split(":", 1)
@@ -621,7 +760,7 @@ Styles:
                 except:
                     print("❌ Usage: answer_doc small : ප්‍රශ්නය මෙතන")
 
-            elif cmd.startswith("answer_chunk "):
+            elif cmd_low.startswith("answer_chunk "):
                 try:
                     rest = cmd[len("answer_chunk "):].strip()
                     style_part, q = rest.split(":", 1)
@@ -633,7 +772,7 @@ Styles:
                 except:
                     print("❌ Usage: answer_chunk small : ප්‍රශ්නය මෙතන")
 
-            elif cmd.startswith("answer "):
+            elif cmd_low.startswith("answer "):
                 try:
                     rest = cmd[len("answer "):].strip()
                     style_part, q = rest.split(":", 1)
@@ -644,13 +783,15 @@ Styles:
                     self.answer(q, style, scope="section")
                 except:
                     print("❌ Usage: answer small : ප්‍රශ්නය මෙතන")
+
             else:
                 print("❌ Unknown command.")
 
         return buf.getvalue().strip()
 
+
     # ----------------------------
-    # Main loop
+    # Terminal mode loop
     # ----------------------------
     def run(self):
         print("\n===== Voice Navigation (Text Commands) =====")
@@ -664,12 +805,13 @@ Styles:
         print("  read_section            (current)")
         print("  read_section <n>        (by number)")
         print("  next_section | prev_section")
-        print("  search <query>                 (jump to best matching section)")
-        print("  summarize <small|medium|long>  (current chunk)")
-        print("  summarize_doc <small|medium|long>  (WHOLE PDF)")
-        print("  answer <small|medium|long> : <question>        (current SECTION)")
-        print("  answer_chunk <small|medium|long> : <question>  (current CHUNK)")
-        print("  answer_doc <small|medium|long> : <question>    (WHOLE PDF / chapter-aware)")
+        print("  search <query>")
+        print("  search_sentence <query>")
+        print("  summarize <small|medium|long>")
+        print("  summarize_doc <small|medium|long>")
+        print("  answer <small|medium|long> : <question>")
+        print("  answer_chunk <small|medium|long> : <question>")
+        print("  answer_doc <small|medium|long> : <question>")
         print("  exit\n")
 
         self.read_current(tts=False)
@@ -687,41 +829,33 @@ Styles:
                 self.next()
             elif cmd == "prev":
                 self.prev()
-
-            # ✅ alias: "jump section 2"
             elif cmd.startswith("jump section "):
                 try:
                     n = int(cmd.split("jump section ", 1)[1].strip())
                     self.jump_section(n)
                 except:
                     print("❌ Usage: jump section 2")
-
             elif cmd.startswith("jump "):
                 try:
                     self.jump(int(cmd.split(" ", 1)[1].strip()))
                 except:
                     print("❌ Usage: jump 120")
-
             elif cmd == "list":
                 self.list_nearby()
             elif cmd == "list_read":
                 self.list_read()
             elif cmd == "where":
                 print("📍", self.info())
-
             elif cmd == "sections":
                 self.sections()
             elif cmd == "sections_read":
                 self.sections_read()
-
             elif cmd.startswith("jump_section "):
                 try:
                     n = int(cmd.split(" ", 1)[1].strip())
                     self.jump_section(n)
                 except:
                     print("❌ Usage: jump_section 2")
-
-            # ✅ read_section (current) OR read_section 2
             elif cmd == "read_section":
                 self.read_section(None)
             elif cmd.startswith("read_section "):
@@ -730,30 +864,28 @@ Styles:
                     self.read_section(n)
                 except:
                     print("❌ Usage: read_section 2")
-
             elif cmd == "next_section":
                 self.next_section()
             elif cmd == "prev_section":
                 self.prev_section()
-
+            elif cmd.startswith("search_sentence "):
+                q = cmd.split(" ", 1)[1].strip()
+                self.search_sentence(q)
             elif cmd.startswith("search "):
                 q = cmd.split(" ", 1)[1].strip()
                 self.search_jump(q)
-
             elif cmd.startswith("summarize_doc "):
                 style = cmd.split(" ", 1)[1].strip().lower()
                 if style not in ("small", "medium", "long"):
                     print("❌ summarize_doc small|medium|long")
                 else:
                     self.summarize_document(style)
-
             elif cmd.startswith("summarize "):
                 style = cmd.split(" ", 1)[1].strip().lower()
                 if style not in ("small", "medium", "long"):
                     print("❌ summarize small|medium|long")
                 else:
                     self.summarize(style)
-
             elif cmd.startswith("answer_doc "):
                 try:
                     rest = cmd[len("answer_doc "):].strip()
@@ -765,7 +897,6 @@ Styles:
                     self.answer_doc(q, style)
                 except:
                     print("❌ Usage: answer_doc small : ප්‍රශ්නය මෙතන")
-
             elif cmd.startswith("answer_chunk "):
                 try:
                     rest = cmd[len("answer_chunk "):].strip()
@@ -777,7 +908,6 @@ Styles:
                     self.answer(q, style, scope="chunk")
                 except:
                     print("❌ Usage: answer_chunk small : ප්‍රශ්නය මෙතන")
-
             elif cmd.startswith("answer "):
                 try:
                     rest = cmd[len("answer "):].strip()
@@ -789,6 +919,5 @@ Styles:
                     self.answer(q, style, scope="section")
                 except:
                     print("❌ Usage: answer small : ප්‍රශ්නය මෙතන")
-
             else:
                 print("❌ Unknown command.")
