@@ -1,7 +1,22 @@
 # =========================
-# ✅ UPDATED BACKEND (Step B v2.1)
-# + manual typed text -> intent prediction (NEW /manual_intent + /manual_intent_tts)
-# + keeps your old /command (expert CLI) unchanged
+# ✅ UPDATED BACKEND (Step B v2.7)
+# + manual typed text -> intent prediction (/manual_intent + /manual_intent_tts)
+# + keeps old /command (expert CLI)
+# + OCR upload integration:
+#     - /upload_ocr
+#     - /current_doc
+# + section preview support
+# + hybrid intent handling:
+#     - ML-based intent prediction
+#     - rule-based fallback for critical Sinhala commands
+# + summarize fallback
+# + better real-section detection
+# + OCR section fallback text
+# + safer section numbering for users
+# + NEW:
+#     - SEARCH query cleaning
+#     - Sinhala ASR search normalization
+#     - heading search shortcuts
 # =========================
 from __future__ import annotations
 
@@ -17,20 +32,20 @@ from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
 from dotenv import load_dotenv
 from openai import OpenAI
+from werkzeug.utils import secure_filename
 
 # -------------------------------------------------------
 # Ensure we can import your scripts/ modules
 # -------------------------------------------------------
-PROJECT_ROOT = Path(__file__).resolve().parents[1]  # .../fullproject
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 # -------------------------------------------------------
-# Load env (.env is in PROJECT ROOT)
+# Load env
 # -------------------------------------------------------
 load_dotenv()
 
-# Your modules (must exist in scripts/)
 from pdf_loader import build_temp_index_from_pdf  # noqa: E402
 from txt_loader import build_temp_index_from_txt  # noqa: E402
 from sentence_indexer import build_sentence_index_from_txt  # noqa: E402
@@ -42,13 +57,16 @@ CORS(app)
 client = OpenAI()
 
 # -------------------------------------------------------
-# TTS Audio folder
+# Folders
 # -------------------------------------------------------
 AUDIO_DIR = PROJECT_ROOT / "vector_store" / "audio"
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 
+DOCS_DIR = PROJECT_ROOT / "data" / "docs"
+DOCS_DIR.mkdir(parents=True, exist_ok=True)
+
 # -------------------------------------------------------
-# ML Intent Model (PP2 novelty)
+# ML Intent Model
 # -------------------------------------------------------
 MODEL_PATH = PROJECT_ROOT / "models" / "intent_svm_v4.pkl"
 VEC_PATH = PROJECT_ROOT / "models" / "tfidf_vectorizer_v4.pkl"
@@ -68,25 +86,22 @@ def _load_intent_model():
         vec = joblib.load(VEC_PATH)
 
 
-# Global navigator instance
 NAV: VoiceNavigator | None = None
+CURRENT_DOC_PATH: str | None = None
 
-# -------------------------------------------------------
-# Tuning knobs
-# -------------------------------------------------------
-CONF_THRESH = 0.55     # if confidence < this => UNKNOWN (tune 0.50–0.65)
-MIN_TEXT_LEN = 4       # very short ASR outputs are unreliable
+CONF_THRESH = 0.55
+MIN_TEXT_LEN = 4
 
 QUESTION_HINTS = ["?", "ද?", "මොක", "ඇයි", "කෙසේ", "කොහෙද", "කවුද", "කියන්නද", "ද කියලා"]
 SUMMARY_HINTS = ["සාරාංශ", "සාරංශ", "summary"]
 STOP_HINTS = ["නවතන්න", "නවත්වන්න", "අතහරින්න", "stop", "pause"]
 STOPWORDS_ONLY = {"කරන්න", "යන්න", "අන්න"}
 
+
 # -------------------------------------------------------
 # Helpers
 # -------------------------------------------------------
 def _safe_clear_temp_index():
-    """Delete vector_store/temp_pdf if exists (Windows safe)."""
     temp_dir = PROJECT_ROOT / "vector_store" / "temp_pdf"
     if temp_dir.exists():
         for p in sorted(temp_dir.rglob("*"), reverse=True):
@@ -103,8 +118,24 @@ def _safe_clear_temp_index():
             pass
 
 
+def _safe_clear_temp_txt_index():
+    temp_dir = PROJECT_ROOT / "vector_store" / "temp_txt"
+    if temp_dir.exists():
+        for p in sorted(temp_dir.rglob("*"), reverse=True):
+            try:
+                if p.is_file():
+                    p.unlink()
+                else:
+                    p.rmdir()
+            except Exception:
+                pass
+        try:
+            temp_dir.rmdir()
+        except Exception:
+            pass
+
+
 def _cleanup_audio_dir(max_files: int = 50):
-    """Keep only latest MP3 files."""
     files = sorted(AUDIO_DIR.glob("*.mp3"), key=lambda p: p.stat().st_mtime, reverse=True)
     for p in files[max_files:]:
         try:
@@ -124,25 +155,29 @@ def _speech_to_bytes(resp) -> bytes:
 
 
 def _normalize_asr_text(text: str) -> str:
-    """Fix common Sinhala ASR mistakes + normalize whitespace."""
     t = (text or "").strip()
     t = re.sub(r"\s+", " ", t)
     t = t.replace("।", ".").replace("..", ".")
 
-    # navigation fixes
     fixes = {
+        # navigation
         "පේරට්ටයමු": "පෙරට යමු",
         "පේරට්ට යමු": "පෙරට යමු",
         "පේරට යමු": "පෙරට යමු",
         "ඉන්ඩිරියෙට යාමු": "ඊළඟට යමු",
         "ඉන්ඩිරියට යමු": "ඊළඟට යමු",
         "ඏන්ඩීරියට යාමු": "ඊළඟට යමු",
+
+        # search noise
+        "පොයන්න": "හොයන්න",
+        "සොයන්ඩ": "සොයන්න",
+        "සර්ච්": "search",
+        "සර්වි": "search",
     }
     for bad, good in fixes.items():
         if bad in t:
             t = t.replace(bad, good)
 
-    # summary noise variants (text normalization only)
     summary_variants = {
         "සාවාන්ෂය": "සාරාංශය",
         "සාවාන්ශය": "සාරාංශය",
@@ -161,8 +196,25 @@ def _normalize_asr_text(text: str) -> str:
     return t
 
 
+def _clean_search_query(text: str) -> str:
+    q = (text or "").strip()
+
+    remove_words = [
+        "සොයන්න", "හොයන්න", "පොයන්න",
+        "සොයනවා", "හොයනවා",
+        "search",
+        "කරන්න", "දෙන්න",
+        "මට", "මේක", "එක", "මෙක"
+    ]
+
+    for w in remove_words:
+        q = q.replace(w, " ")
+
+    q = re.sub(r"\s+", " ", q).strip()
+    return q
+
+
 def _looks_like_paragraph(t: str) -> bool:
-    """Block long instruction-like transcripts (prevents prompt leakage)."""
     if len(t) > 80:
         return True
     bad = ["ට්‍රාන්ස්ක්‍රයිබ්", "spaces", "නොඇසුණු", "සාමාන්‍ය විධාන"]
@@ -172,20 +224,93 @@ def _looks_like_paragraph(t: str) -> bool:
 def _run_nav_command(cmd: str) -> str:
     global NAV
     if NAV is None:
-        return "❌ Document not loaded yet. Call /load_txt or /load_pdf first."
+        return "❌ Document not loaded yet. Call /load_txt, /upload_ocr or /load_pdf first."
     try:
         return NAV.process_command(cmd)
     except Exception as e:
         return f"❌ Command error: {e}"
 
 
+def _collect_sections():
+    global NAV
+    sections = []
+    if NAV is None:
+        return sections
+
+    try:
+        for i, sec in enumerate(NAV.section_order):
+            label = sec if sec not in ("SECTION_START", "(TXT Start)") else "(TXT Start)"
+            sections.append({
+                "i": i,
+                "title": label,
+                "start_chunk": NAV.section_start_idx.get(sec, 0)
+            })
+    except Exception:
+        pass
+
+    return sections
+
+
+def _collect_real_sections():
+    sections = _collect_sections()
+    cleaned = []
+    for sec in sections:
+        title = (sec.get("title") or "").strip()
+        if title in ("(TXT Start)", "SECTION_START", "(No Heading Section)", ""):
+            continue
+        cleaned.append(sec)
+    return cleaned
+
+
+def _has_real_sections() -> bool:
+    return len(_collect_real_sections()) > 0
+
+
+def _build_sections_preview_text(limit: int = 8) -> str:
+    real_sections = _collect_real_sections()
+    if not real_sections:
+        return "No real sections detected from OCR text."
+
+    spoken = []
+    total = len(real_sections)
+
+    for user_i, sec in enumerate(real_sections[:limit], start=1):
+        spoken.append(f"කොටස {user_i}: {sec['title']}")
+
+    if total > limit:
+        spoken.append(f"තවත් කොටස් {total - limit} ක් ඇත.")
+
+    return "\n".join(spoken)
+
+
+def _build_sections_full_text() -> str:
+    real_sections = _collect_real_sections()
+    if not real_sections:
+        return "No real sections detected from OCR text."
+
+    spoken = []
+    for user_i, sec in enumerate(real_sections, start=1):
+        spoken.append(f"කොටස {user_i}: {sec['title']}")
+
+    return "\n".join(spoken)
+
+
+def _get_internal_section_index_from_user_number(user_n: int) -> int | None:
+    real_sections = _collect_real_sections()
+    if user_n < 1 or user_n > len(real_sections):
+        return None
+    return real_sections[user_n - 1]["i"]
+
+
 def _get_speak_text_for_cmd(cmd: str, output: str) -> str:
-    """Choose what text to speak for TTS responses."""
     global NAV
     if NAV is None:
         return output
 
     c = (cmd or "").strip().lower()
+
+    if c == "sections":
+        return _build_sections_full_text()
 
     if c == "read":
         NAV.clamp()
@@ -194,22 +319,32 @@ def _get_speak_text_for_cmd(cmd: str, output: str) -> str:
     if c.startswith("read_section"):
         try:
             parts = c.split()
+
             if len(parts) == 1:
                 sec_title = NAV._cur_section()
             else:
-                n = int(parts[1])
-                sec_title = NAV.section_order[n]
+                internal_idx = int(parts[1])
+                if internal_idx < 0 or internal_idx >= len(NAV.section_order):
+                    return output
+                sec_title = NAV.section_order[internal_idx]
+
             start, end = NAV._section_bounds(sec_title)
             if start is None:
                 return output
+
             full = []
             for i in range(start, end):
                 tt = (NAV.meta[i].get("chunk") or "").strip()
                 if tt:
                     full.append(tt)
+
             return "\n\n".join(full).strip()
         except Exception:
             return output
+
+    if c.startswith("jump_section"):
+        NAV.clamp()
+        return (NAV.meta[NAV.cur].get("chunk") or "").strip()
 
     if c in ("next", "prev", "next_section", "prev_section", "search", "where"):
         NAV.clamp()
@@ -219,7 +354,6 @@ def _get_speak_text_for_cmd(cmd: str, output: str) -> str:
 
 
 def _apply_search_safety_guard(intent_str: str, transcript: str) -> str:
-    """If SEARCH looks wrong (summary/stop/garbage), convert to UNKNOWN."""
     if intent_str != "SEARCH":
         return intent_str
 
@@ -234,7 +368,6 @@ def _apply_search_safety_guard(intent_str: str, transcript: str) -> str:
 
 
 def _predict_intent_with_confidence(text: str) -> tuple[str, float]:
-    """Return (intent_str, confidence)."""
     _load_intent_model()
     X = vec.transform([text])
 
@@ -249,9 +382,61 @@ def _predict_intent_with_confidence(text: str) -> tuple[str, float]:
     return intent, 1.0
 
 
-# ----------------------------
-# Section number slot extractor
-# ----------------------------
+def _load_txt_into_nav(txt_path: Path, max_chars: int = 800):
+    global NAV, CURRENT_DOC_PATH
+
+    if not txt_path.exists():
+        return {
+            "ok": False,
+            "error": f"TXT not found: {txt_path}"
+        }, 404
+
+    _safe_clear_temp_txt_index()
+
+    out_dir = PROJECT_ROOT / "vector_store" / "temp_txt"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    info = build_temp_index_from_txt(
+        txt_path=str(txt_path),
+        out_dir=str(out_dir),
+        max_chars=max_chars,
+    )
+
+    sent_info = build_sentence_index_from_txt(
+        txt_path=str(txt_path),
+        out_dir=str(out_dir),
+    )
+
+    NAV = VoiceNavigator(
+        index_path=str(out_dir / "faiss_index.bin"),
+        meta_path=str(out_dir / "metadata.pkl"),
+        api_mode=True,
+    )
+
+    CURRENT_DOC_PATH = str(txt_path.relative_to(PROJECT_ROOT))
+
+    sections_all = _collect_sections()
+    sections_real = _collect_real_sections()
+    sections_preview_text = _build_sections_preview_text(limit=8)
+
+    return {
+        "ok": True,
+        "info": info,
+        "sent_info": sent_info,
+        "sections": sections_all,
+        "real_sections": sections_real,
+        "has_real_sections": len(sections_real) > 0,
+        "sections_preview_text": sections_preview_text,
+        "loaded_path": CURRENT_DOC_PATH,
+        "filename": txt_path.name,
+        "message": (
+            "OCR TXT loaded with detected sections."
+            if sections_real else
+            "OCR TXT loaded, but no real headings were detected. Check txt_loader heading regex / OCR format."
+        ),
+    }, 200
+
+
 SIN_NUM = {
     "එක": 1, "පළවෙනි": 1, "පළමුවැනි": 1,
     "දෙක": 2, "දෙවැනි": 2,
@@ -274,14 +459,12 @@ SIN_NUM = {
 def extract_section_number(text: str) -> int | None:
     t = (text or "").strip().lower()
 
-    # digits
     m = re.search(r"\b(\d{1,3})\b", t)
     if m:
         n = int(m.group(1))
         if 1 <= n <= 500:
             return n
 
-    # word forms
     for k, v in SIN_NUM.items():
         if k in t:
             return v
@@ -289,10 +472,6 @@ def extract_section_number(text: str) -> int | None:
     return None
 
 
-# -------------------------------------------------------
-# Intent routing (model decides intent; we route to engine)
-# -------------------------------------------------------
-# ✅ Defensive: STOP not executed as NAV command
 DISABLED_INTENTS = {"GO_TO_TOPIC", "GO_BACK_HISTORY", "GO_BACK_TO_ANSWER", "STOP"}
 
 INTENT_TO_ENGINE_CMD = {
@@ -325,7 +504,6 @@ INTENT_TO_ENGINE_CMD = {
 
 
 def _build_engine_cmd(intent_str: str, transcript: str) -> str | None:
-    """Convert predicted ML label to NAV CLI command."""
     if intent_str in DISABLED_INTENTS:
         return None
 
@@ -333,43 +511,49 @@ def _build_engine_cmd(intent_str: str, transcript: str) -> str | None:
     if not t:
         return None
 
-    # WHERE
+    t_lower = t.lower()
+
+    if "කොටස්" in t or "sections" in t_lower:
+        return "sections"
+
     if intent_str == "WHERE":
         return "where"
 
-    # JUMP_SECTION + slot
     if intent_str == "JUMP_SECTION":
         n = extract_section_number(t)
         if n is None:
             return None
-        return f"jump_section {n}"
+        internal_idx = _get_internal_section_index_from_user_number(n)
+        if internal_idx is None:
+            return None
+        return f"jump_section {internal_idx}"
 
-    # READ_SECTION + slot
     if intent_str == "READ_SECTION":
         n = extract_section_number(t)
         if n is None:
-            return "read_section"  # "මේ කොටස කියවන්න"
-        return f"read_section {n}"
-
-    # SEARCH uses transcript as query
-    if intent_str == "SEARCH":
-        if len(t) < 2:
+            return "read_section"
+        internal_idx = _get_internal_section_index_from_user_number(n)
+        if internal_idx is None:
             return None
-        return f"search {t}"
+        return f"read_section {internal_idx}"
 
-    # ANSWER intents need question slot
+    if intent_str == "SEARCH":
+        q = _clean_search_query(t)
+        if len(q) < 2:
+            return None
+        return f"search {q}"
+
     if intent_str.startswith("ANSWER"):
         tmpl = INTENT_TO_ENGINE_CMD.get(intent_str)
         if not tmpl:
             return None
         return tmpl.format(q=t)
 
-    # Everything else direct map
     return INTENT_TO_ENGINE_CMD.get(intent_str)
 
 
 def _unknown_response(text: str, extra: str | None = None):
-    msg = "❌ මට ඒ විධානය තේරුණේ නැහැ. 'ඊළඟ', 'පෙර', 'කියවන්න', 'සාරාංශය', 'හොයන්න', 'කොහෙද', 'නවතන්න' කියන්න."
+    msg = "❌ මට ඒ විධානය තේරුණේ නැහැ. 'ඊළඟ', 'පෙර', 'කියවන්න', 'සාරාංශය', 'හොයන්න', 'කොහෙද', 'කොටස් කියන්න', 'නවතන්න' කියන්න."
     if extra:
         msg = f"{msg}\n{extra}"
     return jsonify({
@@ -382,13 +566,215 @@ def _unknown_response(text: str, extra: str | None = None):
     }), 200
 
 
+def _handle_rule_based_shortcuts(text: str):
+    global NAV
+
+    t = text.strip()
+    t_lower = t.lower()
+
+    if "කොටස්" in t or "sections" in t_lower or "කොටස් කියන්න" in t or "කොටස් ලැයිස්තුව" in t:
+        final_cmd = "sections"
+        output = _run_nav_command(final_cmd)
+        pos = NAV.info() if NAV else ""
+        return {
+            "ok": True,
+            "text": text,
+            "intent": "SECTIONS_RULE",
+            "confidence": 1.0,
+            "cmd": final_cmd,
+            "output": output,
+            "pos": pos
+        }
+
+    if "කොහෙද" in t or "where" in t_lower:
+        final_cmd = "where"
+        output = _run_nav_command(final_cmd)
+        pos = NAV.info() if NAV else ""
+        return {
+            "ok": True,
+            "text": text,
+            "intent": "WHERE_RULE",
+            "confidence": 1.0,
+            "cmd": final_cmd,
+            "output": output,
+            "pos": pos
+        }
+
+    if any(x in t_lower for x in ["stop", "pause"]) or any(x in t for x in ["නවතන්න", "නවත්වන්න", "අතහරින්න"]):
+        pos = NAV.info() if NAV else ""
+        return {
+            "ok": True,
+            "text": text,
+            "intent": "STOP",
+            "confidence": 1.0,
+            "cmd": "",
+            "output": "🛑 Stopped.",
+            "pos": pos
+        }
+
+    if "සාරාංශ" in t or "සාරංශ" in t or "summary" in t_lower:
+        if "පොඩි" in t or "කෙටි" in t or "short" in t_lower:
+            final_cmd = "summarize small"
+            intent_name = "SUMMARIZE_SHORT_RULE"
+        elif "මැදි" in t or "මධ්‍යම" in t or "medium" in t_lower:
+            final_cmd = "summarize medium"
+            intent_name = "SUMMARIZE_MEDIUM_RULE"
+        elif "දිග" in t or "long" in t_lower:
+            final_cmd = "summarize long"
+            intent_name = "SUMMARIZE_LONG_RULE"
+        elif "මුළු" in t or "සම්පූර්ණ" in t or "ඔක්කොම" in t or "document" in t_lower or "doc" in t_lower:
+            final_cmd = "summarize_doc medium"
+            intent_name = "SUMMARIZE_DOC_RULE"
+        else:
+            final_cmd = "summarize medium"
+            intent_name = "SUMMARIZE_MEDIUM_RULE"
+
+        output = _run_nav_command(final_cmd)
+        pos = NAV.info() if NAV else ""
+        return {
+            "ok": True,
+            "text": text,
+            "intent": intent_name,
+            "confidence": 1.0,
+            "cmd": final_cmd,
+            "output": output,
+            "pos": pos
+        }
+
+    if "ඊළඟ" in t or "next" in t_lower:
+        final_cmd = "next_section"
+        output = _run_nav_command(final_cmd)
+        pos = NAV.info() if NAV else ""
+        return {
+            "ok": True,
+            "text": text,
+            "intent": "NEXT_RULE",
+            "confidence": 1.0,
+            "cmd": final_cmd,
+            "output": output,
+            "pos": pos
+        }
+
+    if "පෙර" in t or "previous" in t_lower or "prev" in t_lower:
+        final_cmd = "prev_section"
+        output = _run_nav_command(final_cmd)
+        pos = NAV.info() if NAV else ""
+        return {
+            "ok": True,
+            "text": text,
+            "intent": "PREV_RULE",
+            "confidence": 1.0,
+            "cmd": final_cmd,
+            "output": output,
+            "pos": pos
+        }
+
+    if "කියවන්න" in t or "read" in t_lower or "මේක කියවන්න" in t:
+        n = extract_section_number(t)
+        if n is not None and ("කොටස" in t or "section" in t_lower):
+            internal_idx = _get_internal_section_index_from_user_number(n)
+            if internal_idx is None:
+                return {
+                    "ok": False,
+                    "text": text,
+                    "intent": "READ_SECTION_RULE",
+                    "confidence": 1.0,
+                    "cmd": "",
+                    "output": "❌ එම කොටස් අංකය නොමැත.",
+                    "pos": NAV.info() if NAV else ""
+                }
+            final_cmd = f"read_section {internal_idx}"
+            intent_name = "READ_SECTION_RULE"
+        else:
+            final_cmd = "read"
+            intent_name = "READ_RULE"
+
+        output = _run_nav_command(final_cmd)
+        pos = NAV.info() if NAV else ""
+        return {
+            "ok": True,
+            "text": text,
+            "intent": intent_name,
+            "confidence": 1.0,
+            "cmd": final_cmd,
+            "output": output,
+            "pos": pos
+        }
+
+    if (("කොටස" in t or "section" in t_lower) and any(x in t for x in ["යන්න", "ගෙනියන්න", "ගෙන යන්න"])) or "jump" in t_lower:
+        n = extract_section_number(t)
+        if n is not None:
+            internal_idx = _get_internal_section_index_from_user_number(n)
+            if internal_idx is None:
+                return {
+                    "ok": False,
+                    "text": text,
+                    "intent": "JUMP_SECTION_RULE",
+                    "confidence": 1.0,
+                    "cmd": "",
+                    "output": "❌ එම කොටස් අංකය නොමැත.",
+                    "pos": NAV.info() if NAV else ""
+                }
+            final_cmd = f"jump_section {internal_idx}"
+            output = _run_nav_command(final_cmd)
+            pos = NAV.info() if NAV else ""
+            return {
+                "ok": True,
+                "text": text,
+                "intent": "JUMP_SECTION_RULE",
+                "confidence": 1.0,
+                "cmd": final_cmd,
+                "output": output,
+                "pos": pos
+            }
+
+    # search heading shortcuts
+    if "හැදින්වීම" in t or "හැඳින්වීම" in t:
+        final_cmd = "search හැදින්වීම"
+        output = _run_nav_command(final_cmd)
+        pos = NAV.info() if NAV else ""
+        return {
+            "ok": True,
+            "text": text,
+            "intent": "SEARCH_RULE",
+            "confidence": 1.0,
+            "cmd": final_cmd,
+            "output": output,
+            "pos": pos
+        }
+
+    if "නිගමනය" in t:
+        final_cmd = "search නිගමනය"
+        output = _run_nav_command(final_cmd)
+        pos = NAV.info() if NAV else ""
+        return {
+            "ok": True,
+            "text": text,
+            "intent": "SEARCH_RULE",
+            "confidence": 1.0,
+            "cmd": final_cmd,
+            "output": output,
+            "pos": pos
+        }
+
+    if "අරමුණ" in t:
+        final_cmd = "search අරමුණ"
+        output = _run_nav_command(final_cmd)
+        pos = NAV.info() if NAV else ""
+        return {
+            "ok": True,
+            "text": text,
+            "intent": "SEARCH_RULE",
+            "confidence": 1.0,
+            "cmd": final_cmd,
+            "output": output,
+            "pos": pos
+        }
+
+    return None
+
+
 def _handle_text_intent_flow(text_raw: str) -> tuple[dict, int]:
-    """
-    Shared pipeline for:
-    - manual typed Sinhala text (NEW)
-    - voice transcripts (existing)
-    Returns (json_dict, http_status)
-    """
     text = _normalize_asr_text((text_raw or "").strip())
     if not text:
         return {"ok": False, "error": "Missing text"}, 400
@@ -400,6 +786,10 @@ def _handle_text_intent_flow(text_raw: str) -> tuple[dict, int]:
     if len(text.strip()) < MIN_TEXT_LEN:
         j, _ = _unknown_response(text, extra="(too short / unclear)")
         return j.get_json(), 200
+
+    rule_payload = _handle_rule_based_shortcuts(text)
+    if rule_payload is not None:
+        return rule_payload, 200
 
     intent_str, conf = _predict_intent_with_confidence(text)
 
@@ -426,8 +816,12 @@ def _handle_text_intent_flow(text_raw: str) -> tuple[dict, int]:
 
     final_cmd = _build_engine_cmd(intent_str, text)
     if not final_cmd:
-        j, _ = _unknown_response(text)
+        j, _ = _unknown_response(text, extra="(section may not exist or headings not detected)")
         return j.get_json(), 200
+
+    print("TEXT:", text)
+    print("INTENT:", intent_str)
+    print("FINAL CMD:", final_cmd)
 
     output = _run_nav_command(final_cmd)
     pos = NAV.info() if NAV else ""
@@ -442,12 +836,9 @@ def _handle_text_intent_flow(text_raw: str) -> tuple[dict, int]:
     }, 200
 
 
-# -------------------------------------------------------
-# 1) POST /load_pdf
-# -------------------------------------------------------
 @app.post("/load_pdf")
 def load_pdf():
-    global NAV
+    global NAV, CURRENT_DOC_PATH
 
     if "file" not in request.files:
         return jsonify({"ok": False, "error": "No file field. Use form-data key 'file'."}), 400
@@ -464,7 +855,7 @@ def load_pdf():
 
     uploads_dir = PROJECT_ROOT / "vector_store" / "uploads"
     uploads_dir.mkdir(parents=True, exist_ok=True)
-    pdf_path = uploads_dir / pdf_file.filename
+    pdf_path = uploads_dir / secure_filename(pdf_file.filename)
     pdf_file.save(str(pdf_path))
 
     _safe_clear_temp_index()
@@ -481,21 +872,25 @@ def load_pdf():
         meta_path=str(out_dir / "metadata.pkl"),
     )
 
+    CURRENT_DOC_PATH = str(pdf_path.relative_to(PROJECT_ROOT))
+
     sections = []
     for i, sec in enumerate(NAV.section_order):
-        label = sec if sec != "SECTION_START" else "(No Heading Section)"
-        sections.append({"i": i, "title": label, "start_chunk": NAV.section_start_idx[sec]})
+        label = sec if sec not in ("SECTION_START", "(TXT Start)") else "(No Heading Section)"
+        sections.append({"i": i, "title": label, "start_chunk": NAV.section_start_idx.get(sec, 0)})
 
-    return jsonify({"ok": True, "info": info, "sections": sections})
+    return jsonify({
+        "ok": True,
+        "info": info,
+        "sections": sections,
+        "sections_preview_text": _build_sections_preview_text(limit=8),
+        "loaded_path": CURRENT_DOC_PATH,
+        "filename": pdf_path.name,
+    })
 
 
-# -------------------------------------------------------
-# 1b) POST /load_txt
-# -------------------------------------------------------
 @app.post("/load_txt")
 def load_txt():
-    global NAV
-
     data = request.get_json(silent=True) or {}
     rel_path = (data.get("path") or "data/docs/doc.txt").strip()
 
@@ -506,57 +901,42 @@ def load_txt():
         max_chars = 800
 
     txt_path = PROJECT_ROOT / rel_path
-    if not txt_path.exists():
-        return jsonify({"ok": False, "error": f"TXT not found: {txt_path}"}), 404
+    payload, status = _load_txt_into_nav(txt_path=txt_path, max_chars=max_chars)
+    return jsonify(payload), status
 
-    temp_txt_dir = PROJECT_ROOT / "vector_store" / "temp_txt"
-    if temp_txt_dir.exists():
-        for p in sorted(temp_txt_dir.rglob("*"), reverse=True):
-            try:
-                if p.is_file():
-                    p.unlink()
-                else:
-                    p.rmdir()
-            except Exception:
-                pass
-        try:
-            temp_txt_dir.rmdir()
-        except Exception:
-            pass
 
-    out_dir = PROJECT_ROOT / "vector_store" / "temp_txt"
-    out_dir.mkdir(parents=True, exist_ok=True)
+@app.post("/upload_ocr")
+def upload_ocr():
+    if "file" not in request.files:
+        return jsonify({"ok": False, "error": "No file field. Use form-data key 'file'."}), 400
 
-    info = build_temp_index_from_txt(
-        txt_path=str(txt_path),
-        out_dir=str(out_dir),
-        max_chars=max_chars,
-    )
+    txt_file = request.files["file"]
+    if not txt_file.filename:
+        return jsonify({"ok": False, "error": "Empty filename"}), 400
 
-    sent_info = build_sentence_index_from_txt(
-        txt_path=str(txt_path),
-        out_dir=str(out_dir),
-    )
+    filename = secure_filename(txt_file.filename)
+    if not filename.lower().endswith(".txt"):
+        return jsonify({"ok": False, "error": "Only .txt files are allowed"}), 400
 
-    NAV = VoiceNavigator(
-        index_path=str(out_dir / "faiss_index.bin"),
-        meta_path=str(out_dir / "metadata.pkl"),
-    )
-
-    sections = []
+    max_chars = request.form.get("max_chars", "800")
     try:
-        for i, sec in enumerate(NAV.section_order):
-            label = sec if sec != "SECTION_START" else "(TXT Start)"
-            sections.append({"i": i, "title": label, "start_chunk": NAV.section_start_idx[sec]})
+        max_chars = int(max_chars)
     except Exception:
-        pass
+        max_chars = 800
 
-    return jsonify({"ok": True, "info": info, "sent_info": sent_info, "sections": sections})
+    save_path = DOCS_DIR / filename
+    txt_file.save(str(save_path))
+
+    payload, status = _load_txt_into_nav(txt_path=save_path, max_chars=max_chars)
+    if status == 200:
+        payload["message"] = (
+            "OCR TXT uploaded and loaded successfully"
+            if payload.get("has_real_sections")
+            else "OCR TXT uploaded, but no real sections were detected"
+        )
+    return jsonify(payload), status
 
 
-# -------------------------------------------------------
-# 2) POST /transcribe
-# -------------------------------------------------------
 @app.post("/transcribe")
 def transcribe():
     if "file" not in request.files:
@@ -587,9 +967,6 @@ def transcribe():
             pass
 
 
-# -------------------------------------------------------
-# 2b) POST /predict_intent
-# -------------------------------------------------------
 @app.post("/predict_intent")
 def predict_intent():
     data = request.get_json(silent=True) or {}
@@ -603,9 +980,6 @@ def predict_intent():
         return jsonify({"ok": False, "error": str(e)}), 500
 
 
-# -------------------------------------------------------
-# 3) POST /run_voice (NO TTS)  ✅ Voice -> intent -> cmd -> NAV
-# -------------------------------------------------------
 @app.post("/run_voice")
 def run_voice():
     if "file" not in request.files:
@@ -639,10 +1013,6 @@ def run_voice():
             pass
 
 
-# -------------------------------------------------------
-# ✅ NEW 3b) POST /manual_intent (typed Sinhala -> intent -> cmd -> NAV)
-# body: { "text": "සාරාංශේ පොඩි" }
-# -------------------------------------------------------
 @app.post("/manual_intent")
 def manual_intent():
     data = request.get_json(silent=True) or {}
@@ -651,10 +1021,6 @@ def manual_intent():
     return jsonify(payload), status
 
 
-# -------------------------------------------------------
-# 4) POST /command (manual expert CLI)
-# body: { "cmd": "jump_section 3" }
-# -------------------------------------------------------
 @app.post("/command")
 def command():
     data = request.get_json(silent=True) or {}
@@ -664,12 +1030,15 @@ def command():
 
     output = _run_nav_command(cmd)
     pos = NAV.info() if NAV else ""
-    return jsonify({"ok": True, "output": output, "pos": pos})
+
+    response = {"ok": True, "output": output, "pos": pos}
+
+    if cmd.strip().lower() == "sections":
+        response["sections_text"] = _build_sections_full_text()
+
+    return jsonify(response)
 
 
-# -------------------------------------------------------
-# 5) POST /tts_mp3
-# -------------------------------------------------------
 @app.post("/tts_mp3")
 def tts_mp3():
     data = request.get_json(silent=True) or {}
@@ -707,10 +1076,6 @@ def get_audio(audio_id: str):
     return send_file(str(path), mimetype="audio/mpeg", as_attachment=False)
 
 
-# -------------------------------------------------------
-# 6) POST /command_tts (manual expert CLI + TTS)
-# body: { "cmd": "read", "voice": "alloy" }
-# -------------------------------------------------------
 @app.post("/command_tts")
 def command_tts():
     data = request.get_json(silent=True) or {}
@@ -742,15 +1107,22 @@ def command_tts():
             f.write(audio_bytes)
         _cleanup_audio_dir()
 
-        return jsonify({"ok": True, "output": output, "pos": pos, "audio_url": f"/audio/{audio_id}"})
+        return jsonify({
+            "ok": True,
+            "output": output,
+            "pos": pos,
+            "audio_url": f"/audio/{audio_id}"
+        })
     except Exception as e:
-        return jsonify({"ok": True, "output": output, "pos": pos, "audio_url": None, "tts_error": str(e)})
+        return jsonify({
+            "ok": True,
+            "output": output,
+            "pos": pos,
+            "audio_url": None,
+            "tts_error": str(e)
+        })
 
 
-# -------------------------------------------------------
-# ✅ NEW 6b) POST /manual_intent_tts (typed Sinhala -> intent -> cmd -> NAV -> TTS)
-# body: { "text": "කොටස තුනට යන්න", "voice": "alloy" }
-# -------------------------------------------------------
 @app.post("/manual_intent_tts")
 def manual_intent_tts():
     data = request.get_json(silent=True) or {}
@@ -762,7 +1134,6 @@ def manual_intent_tts():
         payload["audio_url"] = None
         return jsonify(payload), 200
 
-    # for STOP: no tts
     if payload.get("intent") == "STOP":
         payload["audio_url"] = None
         return jsonify(payload), 200
@@ -794,9 +1165,6 @@ def manual_intent_tts():
         return jsonify(payload), 200
 
 
-# -------------------------------------------------------
-# 7) POST /run_voice_tts (VOICE + TTS)
-# -------------------------------------------------------
 @app.post("/run_voice_tts")
 def run_voice_tts():
     if "file" not in request.files:
@@ -819,7 +1187,6 @@ def run_voice_tts():
 
         payload, status = _handle_text_intent_flow(tr.text or "")
 
-        # if not ok or STOP -> no tts
         if status != 200 or not payload.get("ok") or payload.get("intent") == "STOP":
             payload["audio_url"] = None
             return jsonify(payload), 200
@@ -855,9 +1222,42 @@ def run_voice_tts():
             pass
 
 
+@app.get("/sections_preview")
+def sections_preview():
+    global NAV
+    if NAV is None:
+        return jsonify({"ok": False, "error": "No document loaded"}), 400
+
+    sections = _collect_sections()
+    preview_text = _build_sections_preview_text(limit=8)
+    full_text = _build_sections_full_text()
+
+    return jsonify({
+        "ok": True,
+        "sections": sections,
+        "real_sections": _collect_real_sections(),
+        "has_real_sections": _has_real_sections(),
+        "preview_text": preview_text,
+        "full_text": full_text,
+    })
+
+
+@app.get("/current_doc")
+def current_doc():
+    return jsonify({
+        "ok": True,
+        "loaded": NAV is not None,
+        "current_doc": CURRENT_DOC_PATH,
+    })
+
+
 @app.get("/health")
 def health():
-    return jsonify({"ok": True, "loaded": NAV is not None})
+    return jsonify({
+        "ok": True,
+        "loaded": NAV is not None,
+        "current_doc": CURRENT_DOC_PATH,
+    })
 
 
 if __name__ == "__main__":
